@@ -30,96 +30,123 @@ function renderProducts() {
   productList.innerHTML = '';
 
   for (const pr of products) {
-    const productCard = document.createElement('div');
-    productCard.className = 'product-card';
-    productCard.setAttribute('data-testid', 'entity-card');
-
-    const idSpan = document.createElement('span');
-    idSpan.className = 'id';
-    idSpan.textContent = `№ ${pr.id}`;
-
-    const nameSpan = document.createElement('span');
-    nameSpan.className = 'name';
-    nameSpan.textContent = pr.name;
-
-    const priceSpan = document.createElement('span');
-    priceSpan.className = 'price';
-    priceSpan.textContent = `${pr.price} $`;
-
-    const deleteButton = document.createElement('button');
-    deleteButton.type = 'button';
-    deleteButton.className = 'delete-button';
-    deleteButton.textContent = 'Delete Product';
-    deleteButton.setAttribute('data-testid', 'delete-entity');
-
-    deleteButton.addEventListener('click', () => {
-      removeProduct(pr.id);
-    });
-
-    const categoriesDiv = document.createElement('div');
-    categoriesDiv.className = 'categories';
-
-    const categoryCountSpan = document.createElement('span');
-    categoryCountSpan.className = 'category-count';
-    categoryCountSpan.textContent = `Categories (${pr.categoryCount})`;
-
-    categoriesDiv.append(categoryCountSpan);
-
-    for (const category of pr.categories) {
-      const categoryDiv = document.createElement('div');
-      categoryDiv.className = 'category';
-
-      const categorySpan = document.createElement('span');
-      categorySpan.textContent = category;
-
-      const removeButton = document.createElement('button');
-      removeButton.type = 'button';
-      removeButton.className = 'delete-category-button';
-      removeButton.textContent = 'Delete Category';
-
-      removeButton.addEventListener('click', () => {
-        removeCategory(pr.id, category);
-      });
-
-      categoryDiv.append(categorySpan, removeButton);
-      categoriesDiv.append(categoryDiv);
-    }
-
-    const categoryForm = document.createElement('form');
-    categoryForm.className = 'category-form';
-
-    const categoryInput = document.createElement('input');
-    categoryInput.type = 'text';
-    categoryInput.name = 'category';
-    categoryInput.placeholder = 'Category name';
-    categoryInput.required = true;
-
-    const addCategoryButton = document.createElement('button');
-    addCategoryButton.type = 'submit';
-    addCategoryButton.textContent = 'Add Category';
-
-    categoryForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-
-      const category = categoryInput.value.trim();
-
-      if (await addCategory(pr.id, category)) {
-        categoryForm.reset();
-      }
-    });
-
-    categoryForm.append(categoryInput, addCategoryButton);
-    productCard.append(
-      idSpan,
-      nameSpan,
-      priceSpan,
-      categoriesDiv,
-      categoryForm,
-      deleteButton,
-    );
-
-    productList.append(productCard);
+    productList.append(createProductCard(pr));
   }
+}
+
+function createProductCard(pr) {
+  const productCard = document.createElement('div');
+  productCard.className = 'product-card';
+  productCard.setAttribute('data-testid', 'entity-card');
+
+  productCard.append(
+    createProductInfo(pr),
+    createCategoriesList(pr),
+    createCategoryForm(pr.id),
+    createDeleteButton(pr.id),
+  );
+
+  return productCard;
+}
+
+function createProductInfo(pr) {
+  const productInfo = document.createElement('div');
+  productInfo.className = 'product-info';
+
+  const idSpan = document.createElement('span');
+  idSpan.className = 'id';
+  idSpan.textContent = `№ ${pr.id}`;
+
+  const nameSpan = document.createElement('span');
+  nameSpan.className = 'name';
+  nameSpan.textContent = pr.name;
+
+  const priceSpan = document.createElement('span');
+  priceSpan.className = 'price';
+  priceSpan.textContent = `${pr.price} $`;
+
+  productInfo.append(idSpan, nameSpan, priceSpan);
+
+  return productInfo;
+}
+
+function createDeleteButton(id) {
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.className = 'delete-button';
+  deleteButton.textContent = 'Delete Product';
+  deleteButton.setAttribute('data-testid', 'delete-entity');
+
+  deleteButton.addEventListener('click', () => {
+    removeProduct(id);
+  });
+
+  return deleteButton;
+}
+
+function createCategoriesList(pr) {
+  const categoriesDiv = document.createElement('div');
+  categoriesDiv.className = 'categories';
+
+  const categoryCountSpan = document.createElement('span');
+  categoryCountSpan.className = 'category-count';
+  categoryCountSpan.textContent = `Categories (${pr.categoryCount})`;
+
+  categoriesDiv.append(categoryCountSpan);
+
+  for (const category of pr.categories) {
+    categoriesDiv.append(createCategory(pr.id, category));
+  }
+
+  return categoriesDiv;
+}
+
+function createCategory(id, category) {
+  const categoryDiv = document.createElement('div');
+  categoryDiv.className = 'category';
+
+  const categorySpan = document.createElement('span');
+  categorySpan.textContent = category;
+
+  const removeButton = document.createElement('button');
+  removeButton.type = 'button';
+  removeButton.className = 'delete-category-button';
+  removeButton.textContent = 'Delete Category';
+
+  removeButton.addEventListener('click', () => {
+    removeCategory(id, category);
+  });
+
+  categoryDiv.append(categorySpan, removeButton);
+
+  return categoryDiv;
+}
+
+function createCategoryForm(id) {
+  const categoryForm = document.createElement('form');
+  categoryForm.className = 'category-form';
+
+  const categoryInput = document.createElement('input');
+  categoryInput.type = 'text';
+  categoryInput.name = 'category';
+  categoryInput.placeholder = 'Category name';
+  categoryInput.required = true;
+
+  const addCategoryButton = document.createElement('button');
+  addCategoryButton.type = 'submit';
+  addCategoryButton.textContent = 'Add Category';
+
+  categoryForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const category = categoryInput.value.trim();
+
+    await addCategory(id, category);
+  });
+
+  categoryForm.append(categoryInput, addCategoryButton);
+
+  return categoryForm;
 }
 
 function saveProducts() {
