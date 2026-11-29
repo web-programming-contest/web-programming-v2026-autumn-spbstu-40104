@@ -10,9 +10,29 @@
     <main>
       <h1>Product Manager</h1>
       <form data-testid="entity-form" id="product-form">
-        <input type="text" id="product-id" name="id" placeholder="ID" required>
-        <input type="text" id="product-name" name="name" placeholder="Product name" required>
-        <input type="text" id="product-price" name="price" placeholder="Price" required>
+        <input
+          type="text"
+          id="product-id"
+          name="id"
+          placeholder="ID"
+          required
+        />
+        <input
+          type="text"
+          id="product-name"
+          name="name"
+          placeholder="Product name"
+          required
+        />
+        <input
+          type="text"
+          id="product-price"
+          name="price"
+          placeholder="Price"
+          min="0"
+          step="0.01"
+          required
+        />
         <button type="submit">Add Product</button>
       </form>
       <section
