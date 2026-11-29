@@ -5,63 +5,121 @@ let products = [];
 const productList = document.getElementById('product-list');
 const productForm = document.getElementById('product-form');
 
+// ALL PRODUCTS LOGIC
+
 productForm.addEventListener('submit', submitProduct);
+
+async function submitProduct(event) {
+  event.preventDefault();
+
+  const data = new FormData(event.target);
+
+  const product = new Product(
+    Number(data.get('id')),
+    data.get('name'),
+    [],
+    Number(data.get('price')),
+  );
+
+  if (await addProduct(product)) {
+    event.target.reset();
+  }
+}
 
 function renderProducts() {
   productList.innerHTML = '';
 
   for (const pr of products) {
-    const card = document.createElement('div');
-    card.className = 'product-card';
-    card.dataset.id = pr.id;
+    const productCard = document.createElement('div');
+    productCard.className = 'product-card';
+    productCard.setAttribute('data-testid', 'entity-card');
 
-    const id = document.createElement('span');
-    id.className = 'id';
-    id.textContent = `№ ${pr.id}`;
+    const idSpan = document.createElement('span');
+    idSpan.className = 'id';
+    idSpan.textContent = `№ ${pr.id}`;
 
-    const name = document.createElement('span');
-    name.className = 'name';
-    name.textContent = pr.name;
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'name';
+    nameSpan.textContent = pr.name;
 
-    const price = document.createElement('span');
-    price.className = 'price';
-    price.textContent = `${pr.price} $`;
+    const priceSpan = document.createElement('span');
+    priceSpan.className = 'price';
+    priceSpan.textContent = `${pr.price} $`;
 
-    const categories = document.createElement('div');
-    categories.className = 'categories';
-    categories.textContent = pr.categories.join(', ');
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'delete-button';
+    deleteButton.textContent = 'Delete Product';
+    deleteButton.setAttribute('data-testid', 'delete-entity');
 
-    card.append(id, name, price, categories);
-    productList.append(card);
-  }
-}
+    deleteButton.addEventListener('click', () => {
+      removeProduct(pr.id);
+    });
 
-async function addProduct(product) {
-  const op = new Promise((resolve) => {
-    setTimeout(() => {
-      if (products.some((pr) => pr.id === product.id)) {
-        alert('Product ID already exists');
-        return;
+    const categoriesDiv = document.createElement('div');
+    categoriesDiv.className = 'categories';
+
+    const categoryCountSpan = document.createElement('span');
+    categoryCountSpan.className = 'category-count';
+    categoryCountSpan.textContent = `Categories (${pr.categoryCount})`;
+
+    categoriesDiv.append(categoryCountSpan);
+
+    for (const category of pr.categories) {
+      const categoryDiv = document.createElement('div');
+      categoryDiv.className = 'category';
+
+      const categorySpan = document.createElement('span');
+      categorySpan.textContent = category;
+
+      const removeButton = document.createElement('button');
+      removeButton.type = 'button';
+      removeButton.className = 'delete-category-button';
+      removeButton.textContent = 'Delete Category';
+
+      removeButton.addEventListener('click', () => {
+        removeCategory(pr.id, category);
+      });
+
+      categoryDiv.append(categorySpan, removeButton);
+      categoriesDiv.append(categoryDiv);
+    }
+
+    const categoryForm = document.createElement('form');
+    categoryForm.className = 'category-form';
+
+    const categoryInput = document.createElement('input');
+    categoryInput.type = 'text';
+    categoryInput.name = 'category';
+    categoryInput.placeholder = 'Category name';
+    categoryInput.required = true;
+
+    const addCategoryButton = document.createElement('button');
+    addCategoryButton.type = 'submit';
+    addCategoryButton.textContent = 'Add Category';
+
+    categoryForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const category = categoryInput.value.trim();
+
+      if (await addCategory(pr.id, category)) {
+        categoryForm.reset();
       }
-      products.push(product);
-      saveProducts();
-      renderProducts();
-      resolve();
-    }, 300);
-  });
-  await op;
-}
+    });
 
-async function removeProduct(id) {
-  const op = new Promise((resolve) => {
-    setTimeout(() => {
-      products = products.filter((pr) => pr.id !== id);
-      saveProducts();
-      renderProducts();
-      resolve();
-    }, 300);
-  });
-  await op;
+    categoryForm.append(categoryInput, addCategoryButton);
+    productCard.append(
+      idSpan,
+      nameSpan,
+      priceSpan,
+      categoriesDiv,
+      categoryForm,
+      deleteButton,
+    );
+
+    productList.append(productCard);
+  }
 }
 
 function saveProducts() {
@@ -80,21 +138,72 @@ function loadProducts() {
   renderProducts();
 }
 
-async function submitProduct(event) {
-  event.preventDefault();
+// ONE PRODUCT LOGIC
 
-  const data = new FormData(event.target);
-
-  const product = new Product(
-    Number(data.get('id')),
-    data.get('name'),
-    [],
-    Number(data.get('price')),
-  );
-
-  await addProduct(product);
-
-  event.target.reset();
+async function addProduct(product) {
+  const op = new Promise((resolve) => {
+    setTimeout(() => {
+      if (products.some((pr) => pr.id === product.id)) {
+        alert('Product ID already exists');
+        resolve(false);
+        return;
+      }
+      products.push(product);
+      saveProducts();
+      renderProducts();
+      resolve(true);
+      resolve();
+    }, 300);
+  });
+  return await op;
 }
+
+async function removeProduct(id) {
+  const op = new Promise((resolve) => {
+    setTimeout(() => {
+      products = products.filter((pr) => pr.id !== id);
+      saveProducts();
+      renderProducts();
+      resolve();
+    }, 300);
+  });
+  await op;
+}
+
+async function addCategory(id, category) {
+  const op = new Promise((resolve) => {
+    setTimeout(() => {
+      const product = products.find((pr) => pr.id === id);
+      if (!product || !product.addCategory(category)) {
+        resolve(false);
+        return;
+      }
+      saveProducts();
+      renderProducts();
+      resolve(true);
+    }, 300);
+  });
+
+  return await op;
+}
+
+async function removeCategory(id, category) {
+  const op = new Promise((resolve) => {
+    setTimeout(() => {
+      const product = products.find((pr) => pr.id === id);
+      if (!product || !product.removeCategory(category)) {
+        resolve(false);
+        return;
+      }
+      saveProducts();
+      renderProducts();
+      resolve(true);
+    }, 300);
+  });
+
+  return await op;
+}
+
+// MAIN
 
 loadProducts();
