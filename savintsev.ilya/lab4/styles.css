@@ -19,7 +19,8 @@ h1 {
   text-align: center;
 }
 
-input {
+input,
+select {
   min-width: 0;
   padding: 8px;
   border: 1px solid #ccc;
@@ -40,7 +41,12 @@ button:hover {
   background-color: #326bad;
 }
 
-#product-form {
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.product-form {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -51,12 +57,12 @@ button:hover {
   border-radius: 6px;
 }
 
-#product-form input {
+.product-form input {
   flex: 1;
   min-width: 100px;
 }
 
-#product-list {
+.product-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   align-items: start;
@@ -115,16 +121,7 @@ button:hover {
 
 .category-controls select {
   flex: 1;
-  min-width: 0;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
   background-color: white;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .category-form {
@@ -141,23 +138,23 @@ button:disabled {
   background-color: #d9534f;
 }
 
-.delete-button:hover,
-.delete-category-button:hover {
-  background-color: #b83e3a;
-}
-
 .delete-category-button {
   font-size: 12px;
   padding: 5px 8px;
   flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
-  #product-form {
+.delete-button:hover,
+.delete-category-button:hover {
+  background-color: #b83e3a;
+}
+
+@media (width <= 600px) {
+  .product-form {
     flex-direction: column;
   }
 
-  #product-list {
+  .product-list {
     grid-template-columns: 1fr;
   }
 }

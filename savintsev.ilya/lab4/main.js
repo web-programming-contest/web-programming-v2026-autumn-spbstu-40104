@@ -133,27 +133,6 @@ function createCategoriesList(pr) {
   return categoriesDiv;
 }
 
-function createCategory(id, category) {
-  const categoryDiv = document.createElement('div');
-  categoryDiv.className = 'category';
-
-  const categorySpan = document.createElement('span');
-  categorySpan.textContent = category;
-
-  const removeButton = document.createElement('button');
-  removeButton.type = 'button';
-  removeButton.className = 'delete-category-button';
-  removeButton.textContent = 'Delete Category';
-
-  removeButton.addEventListener('click', () => {
-    removeCategory(id, category);
-  });
-
-  categoryDiv.append(categorySpan, removeButton);
-
-  return categoryDiv;
-}
-
 function createCategoryForm(id) {
   const categoryForm = document.createElement('form');
   categoryForm.className = 'category-form';
