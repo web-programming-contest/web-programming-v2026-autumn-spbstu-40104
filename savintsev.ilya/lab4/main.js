@@ -88,15 +88,47 @@ function createCategoriesList(pr) {
   const categoriesDiv = document.createElement('div');
   categoriesDiv.className = 'categories';
 
-  const categoryCountSpan = document.createElement('span');
-  categoryCountSpan.className = 'category-count';
-  categoryCountSpan.textContent = `Categories (${pr.categoryCount})`;
+  const categoryCount = document.createElement('span');
+  categoryCount.className = 'category-count';
+  categoryCount.textContent = `Categories (${pr.categoryCount})`;
 
-  categoriesDiv.append(categoryCountSpan);
+  const categoryControls = document.createElement('div');
+  categoryControls.className = 'category-controls';
+
+  const select = document.createElement('select');
+
+  const placeholder = document.createElement('option');
+  placeholder.textContent = 'Select category';
+  placeholder.value = '';
+  placeholder.disabled = true;
+  placeholder.selected = true;
+
+  select.append(placeholder);
 
   for (const category of pr.categories) {
-    categoriesDiv.append(createCategory(pr.id, category));
+    const option = document.createElement('option');
+    option.value = category;
+    option.textContent = category;
+
+    select.append(option);
   }
+
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.className = 'delete-category-button';
+  deleteButton.textContent = 'Delete Category';
+  deleteButton.disabled = true;
+
+  select.addEventListener('change', () => {
+    deleteButton.disabled = !select.value;
+  });
+
+  deleteButton.addEventListener('click', () => {
+    removeCategory(pr.id, select.value);
+  });
+
+  categoryControls.append(select, deleteButton);
+  categoriesDiv.append(categoryCount, categoryControls);
 
   return categoriesDiv;
 }
