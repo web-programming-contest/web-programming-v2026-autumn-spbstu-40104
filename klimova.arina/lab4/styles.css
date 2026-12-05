@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f3f5f9;
+  color: #243047;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.form-section,
+.course-card {
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font: inherit;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #435dc5;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #354ba5;
+}
+
+.delete-button {
+  background-color: #c0392b;
+}
+
+.delete-button:hover {
+  background-color: #a93226;
+}
+
+.course-header,
+.student-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.student-list {
+  padding: 0;
+  list-style: none;
+}
+
+.student-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.student-form {
+  margin-top: 16px;
+}
+
+@media (width <=600px) {
+  .container {
+    padding: 12px;
+  }
+}
