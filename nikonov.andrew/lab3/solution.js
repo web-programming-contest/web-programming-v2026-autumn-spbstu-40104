@@ -1,10 +1,15 @@
-export function rotateArray(arr, steps){
-  if (steps == 0) return [];
-  let actualSteps = steps % arr.length;
-  let result = Array(arr.length);
+export function rotateArray(arr, steps) {
+  if (arr.length === 0) {
+    return [];
+  }
+  const actualSteps = steps % arr.length;
+  if (actualSteps === 0) {
+    return arr;
+  }
+  const result = Array(arr.length);
   for (let i = 0; i < arr.length; i++) {
-    let newIndex = (i + actualSteps) % arr.length; 
+    const newIndex = (i + actualSteps) % arr.length;
     result[newIndex] = arr[i];
   }
   return result;
-};
+}
