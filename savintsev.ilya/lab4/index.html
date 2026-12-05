@@ -9,7 +9,7 @@
   <body>
     <main>
       <h1>Product Manager</h1>
-      <form data-testid="entity-form" id="product-form">
+      <form class="product-form" data-testid="entity-form" id="product-form">
         <input
           type="number"
           id="product-id"
@@ -36,6 +36,7 @@
         <button type="submit">Add Product</button>
       </form>
       <section
+        class="product-list"
         data-testid="entity-list"
         id="product-list"
         aria-label="Список элементов"
