@@ -18,3 +18,4 @@
 ## Запуск
 
 Импортируйте именованный export из `solution.js` как ES module.
+node -e "import('./nikonov.andrew/lab2/solution.js').then(m => console.log(m.toRoman(67)))"
