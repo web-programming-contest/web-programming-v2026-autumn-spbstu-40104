@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторная работа 4</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Лабораторная работа 4 · Вариант 12</h1>
+
+      <form data-testid="entity-form">
+        <label>ID <input name="id" type="number" step="1" required /></label>
+        <label
+          >Название <input name="name" type="text" maxlength="100" required
+        /></label>
+        <label
+          >Размер
+          <select name="size">
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+        </label>
+        <button type="submit">Добавить товар</button>
+      </form>
+
+      <p class="status" role="status" aria-live="polite"></p>
+
+      <section
+        class="cards"
+        data-testid="entity-list"
+        aria-label="Список элементов"
+      ></section>
+
+      <section class="panel">
+        <h2>Операции с коллекцией</h2>
+        <form class="query-form">
+          <label
+            >Действие
+            <select name="query">
+              <option value="size">Группировка по размеру</option>
+              <option value="colors">Все уникальные цвета</option>
+              <option value="color">Товары по цвету</option>
+              <option value="count">Группировка по числу цветов</option>
+              <option value="above">Товаров с числом цветов больше N</option>
+            </select>
+          </label>
+          <label>Цвет <input name="color" type="text" /></label>
+          <label
+            >N <input name="count" type="number" min="0" step="1" value="0"
+          /></label>
+          <button type="submit">Выполнить</button>
+        </form>
+        <div class="query-result"></div>
+      </section>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
