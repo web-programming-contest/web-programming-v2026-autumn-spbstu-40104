@@ -17,4 +17,6 @@
 
 ## Запуск
 
-Импортируйте именованный export из `solution.js` как ES module.
+Импортируйте именованный export из `solution.js` как ES module. node -e
+"import('./nikonov.andrew/lab3/solution.js').then(m =>
+console.log(m.rotateArray([1,2,3,4,5], 7)))"
