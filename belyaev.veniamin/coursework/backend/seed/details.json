@@ -1,0 +1,596 @@
+[
+  {
+    "id": 1,
+    "description": "Компактный внешний аккумулятор на 10 000 мАч с быстрой зарядкой и двумя портами USB.",
+    "price": 349000,
+    "category": "Аксессуары",
+    "color": "Белый",
+    "rating": 4.7,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 82,
+    "releasedAt": "2024-02-10T12:00:00Z",
+    "imageUrl": "/assets/goods/image_1.png",
+    "specs": {
+      "Ёмкость": "10 000 мАч",
+      "Выход": "20 Вт",
+      "Разъёмы": "USB-A, USB-C",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 2,
+    "description": "Внешний аккумулятор в матовом корпусе. Подходит для смартфона, наушников и планшета.",
+    "price": 349000,
+    "category": "Аксессуары",
+    "color": "Черный",
+    "rating": 4.6,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 74,
+    "releasedAt": "2024-02-10T12:00:00Z",
+    "imageUrl": "/assets/goods/image_2.png",
+    "specs": {
+      "Ёмкость": "10 000 мАч",
+      "Выход": "20 Вт",
+      "Разъёмы": "USB-A, USB-C",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 3,
+    "description": "Беспроводная Bluetooth-гарнитура.",
+    "price": 699000,
+    "category": "Наушники",
+    "color": "Черный",
+    "rating": 4.8,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 96,
+    "releasedAt": "2024-01-22T12:00:00Z",
+    "imageUrl": "/assets/goods/image_3.png",
+    "specs": {
+      "Тип": "Bluetooth гарнитура",
+      "Цвет": "Черный"
+    }
+  },
+  {
+    "id": 4,
+    "description": "Беспроводная Bluetooth-гарнитура.",
+    "price": 749000,
+    "category": "Наушники",
+    "color": "Серый",
+    "rating": 4.7,
+    "isNew": false,
+    "isHit": false,
+    "popularity": 61,
+    "releasedAt": "2024-03-05T12:00:00Z",
+    "imageUrl": "/assets/goods/image_4.png",
+    "specs": {
+      "Тип": "Bluetooth гарнитура",
+      "Цвет": "Серый"
+    }
+  },
+  {
+    "id": 5,
+    "description": "Портативная колонка с насыщенным басом, подсветкой и защитой от брызг.",
+    "price": 899000,
+    "category": "Портативная акустика",
+    "color": "Черный",
+    "rating": 4.6,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 89,
+    "releasedAt": "2024-02-01T12:00:00Z",
+    "imageUrl": "/assets/goods/image_5.png",
+    "specs": {
+      "Мощность": "20 Вт",
+      "Защита": "IPX5",
+      "Автономность": "16 часов",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 6,
+    "description": "Смартфон с ярким AMOLED-экраном, камерой 50 Мп и корпусом из стекла и металла.",
+    "price": 4399900,
+    "category": "Смартфоны",
+    "color": "Фиолетовый",
+    "rating": 4.2,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 70,
+    "releasedAt": "2024-06-18T12:00:00Z",
+    "imageUrl": "/assets/goods/image_6.png",
+    "specs": {
+      "Экран": "6,6\" AMOLED",
+      "Память": "8/256 ГБ",
+      "Камера": "50 Мп",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 7,
+    "description": "Производительный смартфон для повседневных задач, съёмки и мобильных игр.",
+    "price": 4399900,
+    "category": "Смартфоны",
+    "color": "Черный",
+    "rating": 4.3,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 72,
+    "releasedAt": "2024-06-18T12:00:00Z",
+    "imageUrl": "/assets/goods/image_7.png",
+    "specs": {
+      "Экран": "6,6\" AMOLED",
+      "Память": "8/256 ГБ",
+      "Камера": "50 Мп",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 8,
+    "description": "Смартфон с защитой IP67, стереодинамиками и поддержкой быстрой зарядки.",
+    "price": 4399900,
+    "category": "Смартфоны",
+    "color": "Белый",
+    "rating": 4.5,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 91,
+    "releasedAt": "2024-01-15T12:00:00Z",
+    "imageUrl": "/assets/goods/image_8.png",
+    "specs": {
+      "Экран": "6,6\" AMOLED",
+      "Память": "8/256 ГБ",
+      "Камера": "50 Мп",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 9,
+    "description": "Детские умные часы с GPS, кнопкой вызова и понятным интерфейсом для связи с родителями.",
+    "price": 299000,
+    "category": "Умные часы",
+    "color": "Черный",
+    "rating": 4.8,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 55,
+    "releasedAt": "2024-07-02T12:00:00Z",
+    "imageUrl": "/assets/goods/image_9.png",
+    "specs": {
+      "Связь": "GPS, 4G",
+      "Экран": "1,4\"",
+      "Защита": "IP67",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 10,
+    "description": "Умные часы с трекером местоположения и возможностью голосовых сообщений.",
+    "price": 319000,
+    "category": "Умные часы",
+    "color": "Синий",
+    "rating": 4.7,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 76,
+    "releasedAt": "2024-03-11T12:00:00Z",
+    "imageUrl": "/assets/goods/image_10.png",
+    "specs": {
+      "Связь": "GPS, 4G",
+      "Экран": "1,4\"",
+      "Защита": "IP67",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 11,
+    "description": "Фитнес-браслет ASK-B19 зеленого цвета.",
+    "price": 229900,
+    "category": "Фитнес-браслеты",
+    "color": "Зеленый",
+    "rating": 4.8,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 93,
+    "releasedAt": "2024-02-20T12:00:00Z",
+    "imageUrl": "/assets/goods/image_11.png",
+    "specs": {
+      "Модель": "ASK-B19",
+      "Цвет": "Зеленый"
+    }
+  },
+  {
+    "id": 12,
+    "description": "Фитнес-браслет ASK-B19 черного цвета.",
+    "price": 229900,
+    "category": "Фитнес-браслеты",
+    "color": "Черный",
+    "rating": 4.7,
+    "isNew": false,
+    "isHit": false,
+    "popularity": 68,
+    "releasedAt": "2024-02-20T12:00:00Z",
+    "imageUrl": "/assets/goods/image_12.png",
+    "specs": {
+      "Модель": "ASK-B19",
+      "Цвет": "Черный"
+    }
+  },
+  {
+    "id": 13,
+    "description": "Полностью беспроводные наушники с удобной посадкой и зарядным кейсом.",
+    "price": 499000,
+    "category": "Наушники",
+    "color": "Белый",
+    "rating": 4.6,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 57,
+    "releasedAt": "2024-07-10T12:00:00Z",
+    "imageUrl": "/assets/goods/image_13.png",
+    "specs": {
+      "Подключение": "Bluetooth 5.3",
+      "Автономность": "40 часов",
+      "Защита": "IP54",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 14,
+    "description": "TWS-наушники с быстрым подключением и сенсорным управлением.",
+    "price": 499000,
+    "category": "Наушники",
+    "color": "Синий",
+    "rating": 4.5,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 52,
+    "releasedAt": "2024-07-10T12:00:00Z",
+    "imageUrl": "/assets/goods/image_14.png",
+    "specs": {
+      "Подключение": "Bluetooth 5.3",
+      "Автономность": "40 часов",
+      "Защита": "IP54",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 15,
+    "description": "Компактные беспроводные наушники с глубоким звуком и стабильным соединением.",
+    "price": 529000,
+    "category": "Наушники",
+    "color": "Черный",
+    "rating": 4.8,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 88,
+    "releasedAt": "2024-01-28T12:00:00Z",
+    "imageUrl": "/assets/goods/image_15.png",
+    "specs": {
+      "Подключение": "Bluetooth 5.3",
+      "Автономность": "40 часов",
+      "Защита": "IP54",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 16,
+    "description": "Компактная экшн-камера с двумя экранами, магнитным креплением и съёмкой 4K.",
+    "price": 3499000,
+    "category": "Экшн-камеры",
+    "color": "Черный",
+    "rating": 4.6,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 49,
+    "releasedAt": "2024-08-01T12:00:00Z",
+    "imageUrl": "/assets/goods/image_16.png",
+    "specs": {
+      "Съёмка": "4K/120 fps",
+      "Стабилизация": "RockSteady",
+      "Защита": "10 м",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 17,
+    "description": "Петличный микрофон для смартфона, съёмки видео и видеозвонков.",
+    "price": 699000,
+    "category": "Аксессуары",
+    "color": "Черный",
+    "rating": 4.4,
+    "isNew": false,
+    "isHit": false,
+    "popularity": 43,
+    "releasedAt": "2024-04-13T12:00:00Z",
+    "imageUrl": "/assets/goods/image_17.png",
+    "specs": {
+      "Подключение": "USB Type-C",
+      "Длина кабеля": "2 м",
+      "Крепление": "Клипса",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 18,
+    "description": "Силиконовый чехол с карабином для AirTag. Защищает трекер от царапин и падений.",
+    "price": 99000,
+    "category": "Аксессуары",
+    "color": "Красный",
+    "rating": 4.9,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 62,
+    "releasedAt": "2024-07-21T12:00:00Z",
+    "imageUrl": "/assets/goods/image_18.png",
+    "specs": {
+      "Материал": "Силикон",
+      "Крепление": "Карабин",
+      "Совместимость": "AirTag",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 19,
+    "description": "Практичный чехол для трекера с удобным металлическим карабином.",
+    "price": 99000,
+    "category": "Аксессуары",
+    "color": "Белый",
+    "rating": 4.8,
+    "isNew": false,
+    "isHit": false,
+    "popularity": 45,
+    "releasedAt": "2024-05-17T12:00:00Z",
+    "imageUrl": "/assets/goods/image_19.png",
+    "specs": {
+      "Материал": "Силикон",
+      "Крепление": "Карабин",
+      "Совместимость": "AirTag",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 20,
+    "description": "Нейтральный серый чехол для AirTag на каждый день.",
+    "price": 99000,
+    "category": "Аксессуары",
+    "color": "Серый",
+    "rating": 4.8,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 47,
+    "releasedAt": "2024-07-21T12:00:00Z",
+    "imageUrl": "/assets/goods/image_20.png",
+    "specs": {
+      "Материал": "Силикон",
+      "Крепление": "Карабин",
+      "Совместимость": "AirTag",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 21,
+    "description": "Яркий силиконовый чехол с карабином для трекера AirTag.",
+    "price": 99000,
+    "category": "Аксессуары",
+    "color": "Желтый",
+    "rating": 4.7,
+    "isNew": false,
+    "isHit": false,
+    "popularity": 39,
+    "releasedAt": "2024-04-04T12:00:00Z",
+    "imageUrl": "/assets/goods/image_21.png",
+    "specs": {
+      "Материал": "Силикон",
+      "Крепление": "Карабин",
+      "Совместимость": "AirTag",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 22,
+    "description": "Беспроводная акустика серого цвета.",
+    "price": 499000,
+    "category": "Портативная акустика",
+    "color": "Серый",
+    "rating": 4.5,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 58,
+    "releasedAt": "2024-06-28T12:00:00Z",
+    "imageUrl": "/assets/goods/image_22.png",
+    "specs": {
+      "Тип": "Беспроводная акустика",
+      "Цвет": "Серый"
+    }
+  },
+  {
+    "id": 23,
+    "description": "Беспроводная акустика голубого цвета.",
+    "price": 2799000,
+    "category": "Портативная акустика",
+    "color": "Голубой",
+    "rating": 4.8,
+    "isNew": true,
+    "isHit": true,
+    "popularity": 99,
+    "releasedAt": "2024-07-15T12:00:00Z",
+    "imageUrl": "/assets/goods/image_23.png",
+    "specs": {
+      "Тип": "Беспроводная акустика",
+      "Цвет": "Голубой"
+    }
+  },
+  {
+    "id": 24,
+    "description": "Беспроводная акустика бежевого цвета.",
+    "price": 549000,
+    "category": "Портативная акустика",
+    "color": "Бежевый",
+    "rating": 4.7,
+    "isNew": false,
+    "isHit": false,
+    "popularity": 54,
+    "releasedAt": "2024-03-01T12:00:00Z",
+    "imageUrl": "/assets/goods/image_24.png",
+    "specs": {
+      "Тип": "Беспроводная акустика",
+      "Цвет": "Бежевый"
+    }
+  },
+  {
+    "id": 25,
+    "description": "Умная лампа с регулировкой яркости и цвета, работает через приложение.",
+    "price": 179000,
+    "category": "Умный дом",
+    "color": "Белый",
+    "rating": 4.5,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 51,
+    "releasedAt": "2024-08-06T12:00:00Z",
+    "imageUrl": "/assets/goods/image_25.png",
+    "specs": {
+      "Цоколь": "E27",
+      "Мощность": "8 Вт",
+      "Управление": "Wi-Fi",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 26,
+    "description": "Аппаратный ключ безопасности с NFC для защищённого входа в аккаунты.",
+    "price": 1059000,
+    "category": "Аксессуары",
+    "color": "Черный",
+    "rating": 5.0,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 95,
+    "releasedAt": "2024-02-05T12:00:00Z",
+    "imageUrl": "/assets/goods/image_26.png",
+    "specs": {
+      "Интерфейс": "USB-A, NFC",
+      "Протоколы": "FIDO2, U2F",
+      "Корпус": "Металл",
+      "Гарантия": "2 года"
+    }
+  },
+  {
+    "id": 27,
+    "description": "Автономный аппаратный кошелёк с защищённым экраном и офлайн-хранением ключей.",
+    "price": 1299000,
+    "category": "Аксессуары",
+    "color": "Черный",
+    "rating": 4.7,
+    "isNew": false,
+    "isHit": false,
+    "popularity": 48,
+    "releasedAt": "2024-04-22T12:00:00Z",
+    "imageUrl": "/assets/goods/image_27.png",
+    "specs": {
+      "Экран": "1,8\"",
+      "Подключение": "Bluetooth",
+      "Питание": "Аккумулятор",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 28,
+    "description": "VR-очки для смартфонов с диагональю до 6,5 дюйма и регулировкой фокусного расстояния.",
+    "price": 449000,
+    "category": "Очки виртуальной реальности",
+    "color": "Черный",
+    "rating": 4.2,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 46,
+    "releasedAt": "2024-07-29T12:00:00Z",
+    "imageUrl": "/assets/goods/image_28.png",
+    "specs": {
+      "Совместимость": "Смартфоны до 6,5\"",
+      "Линзы": "Асферические",
+      "Крепление": "Регулируемый ремень",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 29,
+    "description": "Автономный VR-шлем с панорамным обзором, контроллерами и большим набором приложений.",
+    "price": 4999000,
+    "category": "Очки виртуальной реальности",
+    "color": "Белый",
+    "rating": 4.8,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 97,
+    "releasedAt": "2024-01-18T12:00:00Z",
+    "imageUrl": "/assets/goods/image_29.png",
+    "specs": {
+      "Память": "128 ГБ",
+      "Экран": "2 x 2160x2160",
+      "Автономность": "3 часа",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 30,
+    "description": "Электрический чемодан-скутер для поездок по городу и аэропорту.",
+    "price": 6499000,
+    "category": "Электротранспорт",
+    "color": "Серый",
+    "rating": 4.4,
+    "isNew": false,
+    "isHit": true,
+    "popularity": 73,
+    "releasedAt": "2024-02-26T12:00:00Z",
+    "imageUrl": "/assets/goods/image_30.png",
+    "specs": {
+      "Мощность": "250 Вт",
+      "Скорость": "до 10 км/ч",
+      "Аккумулятор": "Литий-ионный",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 31,
+    "description": "Компактный электрочемодан с выдвижной ручкой и несколькими режимами движения.",
+    "price": 6799000,
+    "category": "Электротранспорт",
+    "color": "Черный",
+    "rating": 4.5,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 56,
+    "releasedAt": "2024-08-10T12:00:00Z",
+    "imageUrl": "/assets/goods/image_31.png",
+    "specs": {
+      "Мощность": "250 Вт",
+      "Скорость": "до 10 км/ч",
+      "Аккумулятор": "Литий-ионный",
+      "Гарантия": "1 год"
+    }
+  },
+  {
+    "id": 32,
+    "description": "Портативный тренажёр для дыхательных упражнений с регулируемой нагрузкой.",
+    "price": 399000,
+    "category": "Здоровье",
+    "color": "Розовый",
+    "rating": 4.6,
+    "isNew": true,
+    "isHit": false,
+    "popularity": 44,
+    "releasedAt": "2024-08-12T12:00:00Z",
+    "imageUrl": "/assets/goods/image_32.png",
+    "specs": {
+      "Режимы": "3",
+      "Питание": "Аккумулятор",
+      "Материал": "ABS",
+      "Гарантия": "1 год"
+    }
+  }
+]
