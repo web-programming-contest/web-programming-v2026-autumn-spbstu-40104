@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  color: #333;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+input,
+select {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #4285d4;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #326bad;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.product-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.product-form input {
+  flex: 1;
+  min-width: 100px;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+  gap: 15px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.id {
+  font-size: 12px;
+  color: #888;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  font-size: 18px;
+  color: #38804a;
+}
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-count {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.category-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.category-controls select {
+  flex: 1;
+  background-color: white;
+}
+
+.category-form {
+  display: flex;
+  gap: 5px;
+}
+
+.category-form input {
+  flex: 1;
+}
+
+.delete-button,
+.delete-category-button {
+  background-color: #d9534f;
+}
+
+.delete-category-button {
+  font-size: 12px;
+  padding: 5px 8px;
+  flex-shrink: 0;
+}
+
+.delete-button:hover,
+.delete-category-button:hover {
+  background-color: #b83e3a;
+}
+
+@media (width <= 600px) {
+  .product-form {
+    flex-direction: column;
+  }
+
+  .product-list {
+    grid-template-columns: 1fr;
+  }
+}
