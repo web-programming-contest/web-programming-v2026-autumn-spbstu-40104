@@ -18,8 +18,8 @@ export function toRoman(num) {
   let result = '';
 
   for (const [key, value] of romanAlphabet) {
-    while (num >= Number(key)) {
-      num -= Number(key);
+    while (num >= key) {
+      num -= key;
       result += value;
     }
   }
