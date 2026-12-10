@@ -1,0 +1,25 @@
+body {
+  margin: 24px;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.catalog,
+.product-list {
+  margin: 0;
+  padding-left: 24px;
+  list-style-type: disc;
+}
+
+.catalog > li + li {
+  margin-top: 12px;
+}
+
+.product-list > li + li {
+  margin-top: 12px;
+}
+
+.product-list p {
+  margin: 0;
+}
