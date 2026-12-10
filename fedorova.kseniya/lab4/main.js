@@ -69,6 +69,14 @@ function findEntry(id) {
 const operations = {
   addCar: (make, model) =>
     runAsync(() => {
+      const exists = entries.some(
+        ({car}) =>
+          car.make.toLowerCase() === make.toLowerCase() &&
+          car.model.toLowerCase() === model.toLowerCase(),
+      );
+      if (exists) {
+        throw new Error(`Автомобиль «${make} ${model}» уже есть в списке`);
+      }
       entries.push({id: nextId, car: new Car(make, model)});
       nextId += 1;
       save();
@@ -98,13 +106,22 @@ const operations = {
     }),
 };
 
-function setStatus(text, isError = false) {
+let statusTimer;
+
+function setStatus(text, isError = false, autoHide = true) {
+  clearTimeout(statusTimer);
   statusElement.textContent = text;
   statusElement.classList.toggle('status-error', isError);
+  statusElement.classList.add('is-visible');
+  if (autoHide) {
+    statusTimer = setTimeout(() => {
+      statusElement.classList.remove('is-visible');
+    }, 3000);
+  }
 }
 
 async function perform(operation, successText) {
-  setStatus('Выполняется…');
+  setStatus('Выполняется…', false, false);
   try {
     await operation();
     setStatus(successText);
