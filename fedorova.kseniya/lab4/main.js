@@ -3,7 +3,7 @@ import {
   findByOwner,
   getModelsByMake,
   getUniqueOwners,
-  groupByMake,
+  groupCarsByMake,
   groupByOwnerCount,
 } from './model.js';
 
@@ -220,7 +220,7 @@ function renderAnalytics() {
   const owner = ownerQueryElement.value.trim();
   const make = makeQueryElement.value.trim();
   analyticsElement.replaceChildren(
-    renderLines('По марке', formatGroups(groupByMake(cars))),
+    renderLines('По марке', formatGroups(groupCarsByMake(cars))),
     renderLines('По числу владельцев', formatGroups(groupByOwnerCount(cars))),
     renderLines('Уникальные владельцы', getUniqueOwners(cars)),
     renderLines(

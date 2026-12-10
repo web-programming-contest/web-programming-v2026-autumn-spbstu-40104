@@ -23,7 +23,7 @@ export class Car {
   }
 }
 
-export function groupByMake(cars) {
+export function groupCarsByMake(cars) {
   const groups = {};
   for (const car of cars) {
     if (!groups[car.make]) {
