@@ -1,10 +1,10 @@
 import {
   Car,
-  findByOwner,
+  findCarsByOwner,
   getModelsByMake,
   getUniqueOwners,
   groupCarsByMake,
-  groupByOwnerCount,
+  groupCarsByOwnerCount,
 } from './model.js';
 
 const STORAGE_KEY = 'lab4-cars';
@@ -221,12 +221,15 @@ function renderAnalytics() {
   const make = makeQueryElement.value.trim();
   analyticsElement.replaceChildren(
     renderLines('По марке', formatGroups(groupCarsByMake(cars))),
-    renderLines('По числу владельцев', formatGroups(groupByOwnerCount(cars))),
+    renderLines(
+      'По числу владельцев',
+      formatGroups(groupCarsByOwnerCount(cars)),
+    ),
     renderLines('Уникальные владельцы', getUniqueOwners(cars)),
     renderLines(
       'Автомобили владельца',
       owner
-        ? findByOwner(cars, owner).map((car) => `${car.make} ${car.model}`)
+        ? findCarsByOwner(cars, owner).map((car) => `${car.make} ${car.model}`)
         : [],
     ),
     renderLines('Модели марки', make ? getModelsByMake(cars, make) : []),

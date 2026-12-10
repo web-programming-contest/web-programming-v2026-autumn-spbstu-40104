@@ -38,7 +38,7 @@ export function getUniqueOwners(cars) {
   return [...new Set(cars.flatMap((car) => car.owners))];
 }
 
-export function groupByOwnerCount(cars) {
+export function groupCarsByOwnerCount(cars) {
   const groups = {};
   for (const car of cars) {
     if (!groups[car.ownerCount]) {
@@ -49,7 +49,7 @@ export function groupByOwnerCount(cars) {
   return groups;
 }
 
-export function findByOwner(cars, name) {
+export function findCarsByOwner(cars, name) {
   return cars.filter((car) => car.owners.includes(name));
 }
 
