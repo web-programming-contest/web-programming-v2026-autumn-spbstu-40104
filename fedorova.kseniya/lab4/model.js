@@ -53,6 +53,6 @@ export function findCarsByOwner(cars, name) {
   return cars.filter((car) => car.owners.includes(name));
 }
 
-export function getModelsByMake(cars, make) {
+export function findModelsByMake(cars, make) {
   return cars.filter((car) => car.make === make).map((car) => car.model);
 }

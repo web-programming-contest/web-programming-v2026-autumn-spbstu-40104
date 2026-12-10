@@ -1,7 +1,7 @@
 import {
   Car,
   findCarsByOwner,
-  getModelsByMake,
+  findModelsByMake,
   getUniqueOwners,
   groupCarsByMake,
   groupCarsByOwnerCount,
@@ -232,7 +232,7 @@ function renderAnalytics() {
         ? findCarsByOwner(cars, owner).map((car) => `${car.make} ${car.model}`)
         : [],
     ),
-    renderLines('Модели марки', make ? getModelsByMake(cars, make) : []),
+    renderLines('Модели марки', make ? findModelsByMake(cars, make) : []),
   );
 }
 
