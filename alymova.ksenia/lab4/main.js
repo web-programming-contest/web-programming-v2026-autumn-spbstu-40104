@@ -29,11 +29,11 @@ carsContainer.addEventListener('submit', (event) => {
 
 async function init() {
   try {
-    await new Promise(resolve => setTimeout(resolve, 800));
+    await new Promise((resolve) => setTimeout(resolve, 800));
     cars = JSON.parse(localStorage.getItem(localItemName)) || [];
     renderCars();
   } catch (error) {
-    console.error("Init fault: ", error);
+    console.error('Init fault: ', error);
   }
 }
 
@@ -47,7 +47,7 @@ function saveToLocalStorage() {
         reject(error);
       }
     }, 400);
-  })
+  });
 }
 
 function renderCars() {
@@ -103,7 +103,7 @@ async function addCar(event) {
       renderCars();
       addCarForm.reset();
     } catch (error) {
-      console.error("Add car fault: ", error);
+      console.error('Add car fault: ', error);
       cars.pop();
     } finally {
       submitBtn.disabled = false;
@@ -126,7 +126,7 @@ async function deleteCar(event) {
     await saveToLocalStorage();
     renderCars();
   } catch (error) {
-    console.error("Delete car fault: ", error);
+    console.error('Delete car fault: ', error);
   } finally {
     deleteBtn.disabled = false;
   }
@@ -150,7 +150,7 @@ async function addOwner(event) {
       await saveToLocalStorage();
       renderCars();
     } catch (error) {
-      console.error("Add owner fault: ", error);
+      console.error('Add owner fault: ', error);
     } finally {
       submitBtn.disabled = false;
     }
@@ -175,7 +175,7 @@ async function deleteOwner(event) {
     await saveToLocalStorage();
     renderCars();
   } catch (error) {
-    console.error("Delete owner fault: ", error)
+    console.error('Delete owner fault: ', error);
   } finally {
     deleteBtn.disabled = false;
   }

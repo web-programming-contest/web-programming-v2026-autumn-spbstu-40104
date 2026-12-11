@@ -7,7 +7,7 @@ export class Car {
   constructor(make, model) {
     this.#id = Date.now().toString();
     this.#make = make;
-    this.#model = model.replace("Model", " ").trim();
+    this.#model = model.replace('Model', ' ').trim();
     this.#owners = [];
   }
 
@@ -59,7 +59,7 @@ export class Car {
 }
 
 export function groupCarsByMake(cars) {
-  let part = new Map();
+  const part = new Map();
   for (const car in cars) {
     if (!part.has(car.make)) {
       part[car.make] = [];
@@ -74,7 +74,7 @@ export function getUniqueOwners(car) {
 }
 
 export function groupCarsByOwnerCount(cars) {
-  let part = new Map();
+  const part = new Map();
   for (const car in cars) {
     if (!part.has(car.ownerCount)) {
       part[car.ownerCount] = [];
@@ -85,7 +85,7 @@ export function groupCarsByOwnerCount(cars) {
 }
 
 export function findCarsByOwner(cars, owner) {
-  let res = [];
+  const res = [];
   for (const car in cars) {
     if (car.hasOwner(owner)) {
       res.push(car);
@@ -95,7 +95,7 @@ export function findCarsByOwner(cars, owner) {
 }
 
 export function findModelsByMake(cars, make) {
-  res = new Set();
+  const res = new Set();
   for (const car in cars) {
     if (car.make === make) {
       res.push(car.model);

@@ -13,33 +13,37 @@
       </header>
 
       <section class="add-car-section">
-        <form class="add-car-form">
+        <form class="add-car-form" data-testid="entity-form">
           <input
             id="car-make-input"
             type="text"
+            name="make"
             placeholder="Марка (например, Toyota)"
           />
           <input
             id="car-model-input"
             type="text"
+            name="model"
             placeholder="Модель (например, Camry)"
           />
           <button type="submit" class="btn btn-primary">Добавить</button>
         </form>
       </section>
 
-      <main class="cars-grid"></main>
+      <main class="cars-grid" data-testid="entity-list"></main>
 
       <template id="car-card-template">
-        <article class="car-card">
+        <article class="car-card" data-testid="entity-card">
           <div class="car-header">
             <h2>
-              <span class="car-make">Make</span> <span class="car-model">Model</span>
+              <span class="car-make">Make</span>
+              <span class="car-model">Model</span>
             </h2>
             <button
               type="button"
               class="btn btn-danger btn-sm delete-car-btn"
               title="Удалить автомобиль"
+              data-testid="delete-entity"
             >
               Удалить
             </button>
