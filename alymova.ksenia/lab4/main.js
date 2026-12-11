@@ -30,7 +30,13 @@ carsContainer.addEventListener('submit', (event) => {
 async function init() {
   try {
     await new Promise((resolve) => setTimeout(resolve, 800));
-    cars = JSON.parse(localStorage.getItem(localItemName)) || [];
+
+    let savedData = JSON.parse(localStorage.getItem(localItemName)) || [];
+
+    cars = savedData.map(data => {
+      return new Car(data.make, data.model, data.owners || []);
+    });
+
     renderCars();
   } catch (error) {
     console.error('Init fault: ', error);
@@ -67,7 +73,7 @@ function renderCarCard(car) {
 
   clone.querySelector('.car-make').textContent = car.make;
   clone.querySelector('.car-model').textContent = car.model;
-  clone.querySelector('h3').textContent += car.ownerCount;
+  clone.querySelector('h3').textContent += ': ' + car.ownerCount;
 
   const ownersList = clone.querySelector('.owners-list');
   car.owners.forEach((owner) => {
@@ -95,7 +101,7 @@ async function addCar(event) {
   if (make && model) {
     submitBtn.disabled = true;
 
-    const newCar = new Car(make, model);
+    const newCar = new Car(make, model, []);
     cars.push(newCar);
 
     try {

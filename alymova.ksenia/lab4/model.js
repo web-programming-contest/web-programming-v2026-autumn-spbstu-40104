@@ -4,23 +4,23 @@ export class Car {
   #model;
   #owners;
 
-  constructor(make, model) {
+  constructor(make, model, owners = []) {
     this.#id = Date.now().toString();
     this.#make = make;
-    this.#model = model.replace('Model', ' ').trim();
-    this.#owners = [];
+    this.#model = model;
+    this.#owners = [...new Set(owners)];
   }
 
   addOwner(owner) {
     if (this.hasOwner(owner)) {
-      throw new {name: 'CarError', message: 'Car already has such owner'}();
+      throw {name: 'CarError', message: 'Car already has such owner'};
     }
     this.#owners.push(owner);
   }
 
   removeOwner(owner) {
     if (!this.hasOwner(owner)) {
-      throw new {name: 'CarError', message: 'Car has no such owner'}();
+      throw {name: 'CarError', message: 'Car has no such owner'};
     }
     this.#owners = this.#owners.filter((ow) => ow !== owner);
   }
@@ -51,6 +51,7 @@ export class Car {
 
   toJSON() {
     return {
+      id: this.#id,
       make: this.#make,
       model: this.#model,
       owners: this.#owners,
@@ -60,11 +61,11 @@ export class Car {
 
 export function groupCarsByMake(cars) {
   const part = new Map();
-  for (const car in cars) {
+  for (const car of cars) {
     if (!part.has(car.make)) {
-      part[car.make] = [];
+      part.set(car.make, []);
     }
-    part[car.make].push(car);
+    part.get(car.make).push(car);
   }
   return part;
 }
@@ -75,18 +76,18 @@ export function getUniqueOwners(car) {
 
 export function groupCarsByOwnerCount(cars) {
   const part = new Map();
-  for (const car in cars) {
+  for (const car of cars) {
     if (!part.has(car.ownerCount)) {
-      part[car.ownerCount] = [];
+      part.set(car.ownerCount, []);
     }
-    part[car.ownerCount].push(car);
+    part.get(car.ownerCount).push(car);
   }
   return part;
 }
 
 export function findCarsByOwner(cars, owner) {
   const res = [];
-  for (const car in cars) {
+  for (const car of cars) {
     if (car.hasOwner(owner)) {
       res.push(car);
     }
@@ -96,9 +97,9 @@ export function findCarsByOwner(cars, owner) {
 
 export function findModelsByMake(cars, make) {
   const res = new Set();
-  for (const car in cars) {
+  for (const car of cars) {
     if (car.make === make) {
-      res.push(car.model);
+      res.add(car.model);
     }
   }
   return [...res];
