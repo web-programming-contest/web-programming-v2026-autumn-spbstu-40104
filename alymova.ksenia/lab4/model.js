@@ -87,21 +87,11 @@ export function groupCarsByOwnerCount(cars) {
 }
 
 export function findCarsByOwner(cars, owner) {
-  const res = [];
-  for (const car of cars) {
-    if (car.hasOwner(owner)) {
-      res.push(car);
-    }
-  }
-  return res;
+  return cars.filter((car) => car.hasOwner(owner));
 }
 
 export function findModelsByMake(cars, make) {
-  const res = new Set();
-  for (const car of cars) {
-    if (car.make === make) {
-      res.add(car.model);
-    }
-  }
-  return [...res];
+  const filteredCars = cars.filter((car) => car.make === make);
+  const models = filteredCars.map((car) => car.model);
+  return [...new Set(models)];
 }
