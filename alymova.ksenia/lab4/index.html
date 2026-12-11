@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторная работа 4</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cars-container">
+      <header class="main-header">
+        <h1>Лабораторная работа 4. Управление автопарком</h1>
+      </header>
+
+      <section class="add-car-section">
+        <form class="add-car-form">
+          <input
+            id="car-make-input"
+            type="text"
+            placeholder="Марка (например, Toyota)"
+          />
+          <input
+            id="car-model-input"
+            type="text"
+            placeholder="Модель (например, Camry)"
+          />
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </form>
+      </section>
+
+      <main class="cars-grid"></main>
+
+      <template id="car-card-template">
+        <article class="car-card">
+          <div class="car-header">
+            <h2>
+              <span class="car-make"></span> <span class="car-model"></span>
+            </h2>
+            <button
+              class="btn btn-danger btn-sm delete-car-btn"
+              title="Удалить автомобиль"
+            >
+              Удалить
+            </button>
+          </div>
+
+          <div class="car-body">
+            <h3>Владельцы</h3>
+            <ul class="owners-list"></ul>
+
+            <form class="add-owner-form">
+              <input
+                type="text"
+                placeholder="Имя владельца"
+                class="owner-name-input"
+              />
+              <button
+                type="submit"
+                class="btn btn-secondary btn-sm add-owner-btn"
+              >
+                Добавить
+              </button>
+            </form>
+          </div>
+        </article>
+      </template>
+
+      <template id="owner-li-template">
+        <li>
+          <span class="owner-name"></span>
+          <button
+            class="btn btn-danger btn-sm delete-owner-btn"
+            title="Удалить владельца"
+          >
+            Удалить
+          </button>
+        </li>
+      </template>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
