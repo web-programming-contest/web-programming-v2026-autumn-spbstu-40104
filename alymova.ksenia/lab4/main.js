@@ -147,32 +147,26 @@ async function addOwner(event) {
   event.preventDefault();
 
   const submitBtn = event.target.querySelector('button[type="submit"]');
-
   submitBtn.disabled = true;
 
-  if (ownerName) {
+  try {
+    await initPromise;
+
+    const card = event.target.closest('.car-card');
+    const carId = card.dataset.id;
+    const ownerName = card.querySelector('.owner-name-input').value.trim();
+    if (!ownerName) {
+      return;
+    }
     const car = cars.find((c) => c.id === carId);
     car.addOwner(ownerName);
 
-    try {
-      await initPromise;
-
-      const card = event.target.closest('.car-card');
-      const carId = card.dataset.id;
-      const ownerName = card.querySelector('.owner-name-input').value.trim();
-      if (!ownerName) {
-        return;
-      }
-      const car = cars.find((c) => c.id === carId);
-      car.addOwner(ownerName);
-
-      await saveToLocalStorage();
-      renderCars();
-    } catch (error) {
-      console.error('Add owner fault: ', error);
-    } finally {
-      submitBtn.disabled = false;
-    }
+    await saveToLocalStorage();
+    renderCars();
+  } catch (error) {
+    console.error('Add owner fault: ', error);
+  } finally {
+    submitBtn.disabled = false;
   }
 }
 
