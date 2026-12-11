@@ -71,7 +71,7 @@ export function groupCarsByMake(cars) {
 }
 
 export function getUniqueOwners(cars) {
-  const allOwners = cars.flatMap(car => car.owners);
+  const allOwners = cars.flatMap((car) => car.owners);
   return [...new Set(allOwners)];
 }
 
