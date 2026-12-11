@@ -8,7 +8,7 @@ const ownerLiTemplate = document.getElementById('owner-li-template');
 const localItemName = 'myCars';
 
 let cars = [];
-init();
+const initPromise = init();
 
 addCarForm.addEventListener('submit', (event) => addCar(event));
 
@@ -31,9 +31,9 @@ async function init() {
   try {
     await new Promise((resolve) => setTimeout(resolve, 800));
 
-    let savedData = JSON.parse(localStorage.getItem(localItemName)) || [];
+    const savedData = JSON.parse(localStorage.getItem(localItemName)) || [];
 
-    cars = savedData.map(data => {
+    cars = savedData.map((data) => {
       return new Car(data.make, data.model, data.owners || []);
     });
 
@@ -73,7 +73,7 @@ function renderCarCard(car) {
 
   clone.querySelector('.car-make').textContent = car.make;
   clone.querySelector('.car-model').textContent = car.model;
-  clone.querySelector('h3').textContent += ': ' + car.ownerCount;
+  clone.querySelector('h3').textContent += `: ${car.ownerCount}`;
 
   const ownersList = clone.querySelector('.owners-list');
   car.owners.forEach((owner) => {
@@ -94,41 +94,46 @@ function addOwnerInList(owner) {
 async function addCar(event) {
   event.preventDefault();
 
-  const make = document.getElementById('car-make-input').value.trim();
-  const model = document.getElementById('car-model-input').value.trim();
   const submitBtn = event.target.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
 
-  if (make && model) {
-    submitBtn.disabled = true;
+  try {
+    await initPromise;
+
+    const make = document.getElementById('car-make-input').value.trim();
+    const model = document.getElementById('car-model-input').value.trim();
+    if (!make || !model) {
+      return;
+    }
 
     const newCar = new Car(make, model, []);
     cars.push(newCar);
 
-    try {
-      await saveToLocalStorage();
-      renderCars();
-      addCarForm.reset();
-    } catch (error) {
-      console.error('Add car fault: ', error);
-      cars.pop();
-    } finally {
-      submitBtn.disabled = false;
-    }
+    await saveToLocalStorage();
+
+    renderCars();
+    addCarForm.reset();
+  } catch (error) {
+    console.error('Add car fault: ', error);
+    cars.pop();
+  } finally {
+    submitBtn.disabled = false;
   }
 }
 
 async function deleteCar(event) {
   event.preventDefault();
 
-  const card = event.target.closest('.car-card');
-  const carId = card.dataset.id;
   const deleteBtn = event.target;
-
   deleteBtn.disabled = true;
 
-  cars = cars.filter((car) => car.id !== carId);
-
   try {
+    await initPromise;
+
+    const card = event.target.closest('.car-card');
+    const carId = card.dataset.id;
+    cars = cars.filter((car) => car.id !== carId);
+
     await saveToLocalStorage();
     renderCars();
   } catch (error) {
@@ -141,9 +146,6 @@ async function deleteCar(event) {
 async function addOwner(event) {
   event.preventDefault();
 
-  const card = event.target.closest('.car-card');
-  const carId = card.dataset.id;
-  const ownerName = card.querySelector('.owner-name-input').value.trim();
   const submitBtn = event.target.querySelector('button[type="submit"]');
 
   submitBtn.disabled = true;
@@ -153,6 +155,17 @@ async function addOwner(event) {
     car.addOwner(ownerName);
 
     try {
+      await initPromise;
+
+      const card = event.target.closest('.car-card');
+      const carId = card.dataset.id;
+      const ownerName = card.querySelector('.owner-name-input').value.trim();
+      if (!ownerName) {
+        return;
+      }
+      const car = cars.find((c) => c.id === carId);
+      car.addOwner(ownerName);
+
       await saveToLocalStorage();
       renderCars();
     } catch (error) {
@@ -166,18 +179,20 @@ async function addOwner(event) {
 async function deleteOwner(event) {
   event.preventDefault();
 
-  const card = event.target.closest('.car-card');
-  const carId = card.dataset.id;
-  const li = event.target.closest('li');
-  const ownerName = li.querySelector('.owner-name').textContent;
   const deleteBtn = event.target;
-
   deleteBtn.disabled = true;
 
-  const car = cars.find((c) => c.id === carId);
-  car.removeOwner(ownerName);
-
   try {
+    await initPromise;
+
+    const card = event.target.closest('.car-card');
+    const carId = card.dataset.id;
+    const li = event.target.closest('li');
+    const ownerName = li.querySelector('.owner-name').textContent;
+
+    const car = cars.find((c) => c.id === carId);
+    car.removeOwner(ownerName);
+
     await saveToLocalStorage();
     renderCars();
   } catch (error) {
@@ -186,5 +201,3 @@ async function deleteOwner(event) {
     deleteBtn.disabled = false;
   }
 }
-
-renderCars();

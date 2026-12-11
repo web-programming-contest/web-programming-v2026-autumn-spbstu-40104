@@ -8,19 +8,19 @@ export class Car {
     this.#id = Date.now().toString();
     this.#make = make;
     this.#model = model;
-    this.#owners = [...new Set(owners)];
+    this.#owners = getUniqueOwners(owners);
   }
 
   addOwner(owner) {
     if (this.hasOwner(owner)) {
-      throw {name: 'CarError', message: 'Car already has such owner'};
+      throw new Error('Car already has such owner');
     }
     this.#owners.push(owner);
   }
 
   removeOwner(owner) {
     if (!this.hasOwner(owner)) {
-      throw {name: 'CarError', message: 'Car has no such owner'};
+      throw new Error('Car has no such owner');
     }
     this.#owners = this.#owners.filter((ow) => ow !== owner);
   }
@@ -70,8 +70,8 @@ export function groupCarsByMake(cars) {
   return part;
 }
 
-export function getUniqueOwners(car) {
-  return [...new Set(car.owners)];
+export function getUniqueOwners(owners) {
+  return [...new Set(owners)];
 }
 
 export function groupCarsByOwnerCount(cars) {
