@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import ReactDOM from 'react-dom/client';
 import './styles.css';
 
@@ -7,25 +7,27 @@ const CELL_SIZE = 20;
 const SPEED = 120;
 
 const INITIAL_SNAKE = [
-  { x: 10, y: 10 },
-  { x: 9, y: 10 },
-  { x: 8, y: 10 }
+  {x: 10, y: 10},
+  {x: 9, y: 10},
+  {x: 8, y: 10},
 ];
 
-const INITIAL_DIRECTION = { x: 1, y: 0 };
+const INITIAL_DIRECTION = {x: 1, y: 0};
 
 function createFood(snake) {
   const freeCells = [];
 
   for (let y = 0; y < GRID_SIZE; y++) {
     for (let x = 0; x < GRID_SIZE; x++) {
-      if (!snake.some(segment => segment.x === x && segment.y === y)) {
-        freeCells.push({ x, y });
+      if (!snake.some((segment) => segment.x === x && segment.y === y)) {
+        freeCells.push({x, y});
       }
     }
   }
 
-  if (freeCells.length === 0) return null;
+  if (freeCells.length === 0) {
+    return null;
+  }
 
   return freeCells[Math.floor(Math.random() * freeCells.length)];
 }
@@ -42,7 +44,7 @@ export default function App() {
   const gameOverRef = useRef(false);
 
   function restartGame() {
-    const newSnake = INITIAL_SNAKE.map(segment => ({ ...segment }));
+    const newSnake = INITIAL_SNAKE.map((segment) => ({...segment}));
 
     snakeRef.current = newSnake;
     directionRef.current = INITIAL_DIRECTION;
@@ -60,14 +62,14 @@ export default function App() {
       const key = event.key.toLowerCase();
 
       const directions = {
-        arrowup: { x: 0, y: -1 },
-        w: { x: 0, y: -1 },
-        arrowdown: { x: 0, y: 1 },
-        s: { x: 0, y: 1 },
-        arrowleft: { x: -1, y: 0 },
-        a: { x: -1, y: 0 },
-        arrowright: { x: 1, y: 0 },
-        d: { x: 1, y: 0 }
+        arrowup: {x: 0, y: -1},
+        w: {x: 0, y: -1},
+        arrowdown: {x: 0, y: 1},
+        s: {x: 0, y: 1},
+        arrowleft: {x: -1, y: 0},
+        a: {x: -1, y: 0},
+        arrowright: {x: 1, y: 0},
+        d: {x: 1, y: 0},
       };
 
       const newDirection = directions[key];
@@ -109,18 +111,26 @@ export default function App() {
 
       const newHead = {
         x: head.x + direction.x,
-        y: head.y + direction.y
+        y: head.y + direction.y,
       };
 
-      const ateFood = currentFood && newHead.x === currentFood.x && newHead.y === currentFood.y;
+      const ateFood =
+        currentFood &&
+        newHead.x === currentFood.x &&
+        newHead.y === currentFood.y;
 
-      const hitWall = newHead.x < 0 || newHead.x >= GRID_SIZE || newHead.y < 0 || newHead.y >= GRID_SIZE;
+      const hitWall =
+        newHead.x < 0 ||
+        newHead.x >= GRID_SIZE ||
+        newHead.y < 0 ||
+        newHead.y >= GRID_SIZE;
 
-      const bodyToCheck = ateFood ? currentSnake : currentSnake.slice(0, currentSnake.length - 1);
+      const bodyToCheck = ateFood
+        ? currentSnake
+        : currentSnake.slice(0, currentSnake.length - 1);
 
-      const hitSelf = bodyToCheck.some(segment => {
-          segment.x === newHead.x &&
-          segment.y === newHead.y
+      const hitSelf = bodyToCheck.some((segment) => {
+        return segment.x === newHead.x && segment.y === newHead.y;
       });
 
       if (hitWall || hitSelf) {
@@ -134,7 +144,7 @@ export default function App() {
       if (!ateFood) {
         newSnake.pop();
       } else {
-        setScore(prev => prev + 10);
+        setScore((prev) => prev + 10);
 
         const newFood = createFood(newSnake);
         foodRef.current = newFood;
@@ -148,7 +158,6 @@ export default function App() {
 
       snakeRef.current = newSnake;
       setSnake(newSnake);
-
     }, SPEED);
 
     return () => clearInterval(interval);
@@ -159,7 +168,7 @@ export default function App() {
       <h1>Змейка</h1>
 
       <div className="game-info">
-        <div className="score">
+        <div data-testid="game-score" className="score">
           Счёт: <span>{score}</span>
         </div>
 
@@ -169,12 +178,13 @@ export default function App() {
       </div>
 
       <div
+        data-testid="game-board"
         className="game-board"
         style={{
           width: GRID_SIZE * CELL_SIZE,
           height: GRID_SIZE * CELL_SIZE,
           gridTemplateColumns: `repeat(${GRID_SIZE}, ${CELL_SIZE}px)`,
-          gridTemplateRows: `repeat(${GRID_SIZE}, ${CELL_SIZE}px)`
+          gridTemplateRows: `repeat(${GRID_SIZE}, ${CELL_SIZE}px)`,
         }}
       >
         {snake.map((segment, index) => (
@@ -183,7 +193,7 @@ export default function App() {
             className={`snake-segment ${index === 0 ? 'snake-head' : ''}`}
             style={{
               gridColumn: segment.x + 1,
-              gridRow: segment.y + 1
+              gridRow: segment.y + 1,
             }}
           />
         ))}
@@ -193,22 +203,24 @@ export default function App() {
             className="food"
             style={{
               gridColumn: food.x + 1,
-              gridRow: food.y + 1
+              gridRow: food.y + 1,
             }}
           />
         )}
 
         {gameOver && (
           <div className="game-over">
-            <h2>
-              {food === null ? 'Победа!' : 'Игра окончена!'}
-            </h2>
+            <h2>{food === null ? 'Победа!' : 'Игра окончена!'}</h2>
             <p>Ваш счёт: {score}</p>
           </div>
         )}
       </div>
 
-      <button className="restart-button" onClick={restartGame}>
+      <button
+        data-testid="game-restart"
+        className="restart-button"
+        onClick={restartGame}
+      >
         Новая игра
       </button>
 
