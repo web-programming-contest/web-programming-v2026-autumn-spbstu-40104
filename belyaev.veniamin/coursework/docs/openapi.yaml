@@ -1,0 +1,789 @@
+openapi: 3.1.0
+info:
+  title: Gadget Hub API
+  version: 1.0.0
+  description: |
+    REST API интернет-магазина Gadget Hub.
+    Все денежные значения передаются в копейках целыми числами.
+    Защищённые методы используют серверную сессию в cookie `gh_session`.
+    Небезопасные методы дополнительно требуют заголовок `X-CSRF-Token`.
+servers:
+  - url: http://localhost:8080
+    description: Локальный Docker Compose
+
+tags:
+  - name: Health
+  - name: Auth
+  - name: Catalog
+  - name: Orders
+
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      summary: Проверка процесса
+      security: []
+      responses:
+        '200':
+          description: Процесс работает
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+
+  /health/ready:
+    get:
+      tags: [Health]
+      summary: Проверка доступности PostgreSQL
+      security: []
+      responses:
+        '200':
+          description: Сервис готов
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    const: ready
+        '503':
+          description: База данных недоступна
+
+  /api/v1/auth/csrf:
+    get:
+      tags: [Auth]
+      summary: Выдать CSRF-токен
+      description:
+        Устанавливает cookie `gh_csrf` и возвращает тот же токен для заголовка
+        `X-CSRF-Token`.
+      security: []
+      responses:
+        '200':
+          description: Токен выдан
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+              description: '`gh_csrf=<token>; Path=/; SameSite=Lax`'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token]
+                properties:
+                  token:
+                    type: string
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Вход
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [username, password]
+              properties:
+                username:
+                  type: string
+                  maxLength: 64
+                  examples: [demo]
+                password:
+                  type: string
+                  maxLength: 512
+                  format: password
+      responses:
+        '200':
+          description: Вход выполнен, установлена cookie `gh_session`
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user]
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          description: Неверный логин или пароль
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              example:
+                error:
+                  code: invalid_credentials
+                  message:
+                    'Такого пользователя нет, возможно неправильный логин или
+                    пароль — проверьте данные'
+                  requestId: 4e91c2
+        '403':
+          $ref: '#/components/responses/CsrfError'
+        '429':
+          description: Слишком много попыток входа
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                examples: [60]
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Выход
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '204':
+          description: Сессия удалена
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfError'
+
+  /api/v1/auth/me:
+    get:
+      tags: [Auth]
+      summary: Текущий пользователь
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Пользователь
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user]
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/v1/showcase:
+    get:
+      tags: [Catalog]
+      summary: Витрина главной страницы
+      description: Публичный список хитов и новинок.
+      security: []
+      responses:
+        '200':
+          description: Хиты и новинки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Showcase'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/goods:
+    get:
+      tags: [Catalog]
+      summary: Каталог товаров
+      description: |
+        Фильтрация, сортировка и пагинация выполняются на сервере.
+        Повторяющиеся `category` и `color` объединяются по OR внутри параметра и по AND между параметрами.
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: category
+          in: query
+          description: Категория; параметр можно повторять
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          examples:
+            single:
+              value: [Смартфоны]
+        - name: color
+          in: query
+          description: Цвет; параметр можно повторять
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+        - name: price_min
+          in: query
+          description: Минимальная цена в копейках
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+        - name: price_max
+          in: query
+          description: Максимальная цена в копейках
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [new, popularity, price]
+            default: new
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+        - name: page
+          in: query
+          description:
+            Если страница больше последней, возвращается последняя непустая
+            страница.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 9
+      responses:
+        '200':
+          description: Страница каталога
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoodPage'
+        '400':
+          description: Некорректные параметры
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/goods/{id}:
+    get:
+      tags: [Catalog]
+      summary: Карточка товара
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: Товар
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Good'
+        '400':
+          description: Некорректный идентификатор
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Товар не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/catalog/facets:
+    get:
+      tags: [Catalog]
+      summary: Доступные фильтры
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Категории, цвета и диапазон цен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Facets'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/orders:
+    get:
+      tags: [Orders]
+      summary: История заказов
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Заказы пользователя, новые сверху
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [orders]
+                properties:
+                  orders:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    post:
+      tags: [Orders]
+      summary: Создать заказ
+      description: |
+        Сумма и снимки позиций рассчитываются сервером по PostgreSQL.
+        Повтор с тем же `Idempotency-Key` возвращает ранее созданный заказ и HTTP 200.
+      security:
+        - cookieAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrder'
+      responses:
+        '201':
+          description: Заказ создан
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [order]
+                properties:
+                  order:
+                    $ref: '#/components/schemas/Order'
+        '200':
+          description: Заказ уже был создан с этим ключом идемпотентности
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [order]
+                properties:
+                  order:
+                    $ref: '#/components/schemas/Order'
+        '400':
+          description: Ошибка валидации, пустая корзина или недоступный товар
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/orders/{number}:
+    get:
+      tags: [Orders]
+      summary: Подробности заказа
+      description: Заказ доступен только пользователю, который его оформил.
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: number
+          in: path
+          required: true
+          description: Номер заказа (100000 + внутренний id)
+          schema:
+            type: integer
+            format: int64
+            minimum: 100001
+      responses:
+        '200':
+          description: Заказ найден
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [order]
+                properties:
+                  order:
+                    $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Заказ не найден или принадлежит другому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: gh_session
+
+  parameters:
+    CsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      description: Значение cookie `gh_csrf`
+      schema:
+        type: string
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Уникальный ключ создания заказа
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 128
+        pattern: '^[A-Za-z0-9_-]+$'
+        examples: [8e1e4a52-7a1f-4d5d-9f2a-order_1]
+
+  responses:
+    Unauthorized:
+      description: Сессия отсутствует или истекла
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: unauthorized
+              message: Требуется вход
+              requestId: c0a17f
+    CsrfError:
+      description: CSRF-токен отсутствует или не совпадает
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: csrf_invalid
+              message: Недействительный CSRF-токен. Обновите страницу.
+              requestId: c0a17f
+    ValidationError:
+      description: Ошибка валидации
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: validation_failed
+              message: Проверьте заполнение полей
+              fields:
+                username: Заполните обязательное поле
+              requestId: c0a17f
+    InternalError:
+      description: Внутренняя ошибка
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+
+  schemas:
+    User:
+      type: object
+      required: [id, username]
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+
+    GoodSpecs:
+      type: object
+      additionalProperties:
+        type: string
+
+    Good:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - price
+        - category
+        - color
+        - rating
+        - isNew
+        - isHit
+        - popularity
+        - releasedAt
+        - imageUrl
+        - specs
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: integer
+          format: int64
+          description: Цена в копейках
+        category:
+          type: string
+        color:
+          type: string
+        rating:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 5
+        isNew:
+          type: boolean
+        isHit:
+          type: boolean
+        popularity:
+          type: integer
+        releasedAt:
+          type: string
+          format: date-time
+        imageUrl:
+          type: string
+        specs:
+          $ref: '#/components/schemas/GoodSpecs'
+
+    GoodPage:
+      type: object
+      required: [items, total, page, pageSize, pages]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Good'
+        total:
+          type: integer
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        pages:
+          type: integer
+
+    Facets:
+      type: object
+      required: [categories, colors, priceMin, priceMax]
+      properties:
+        categories:
+          type: array
+          items:
+            type: string
+        colors:
+          type: array
+          items:
+            type: string
+        priceMin:
+          type: integer
+          format: int64
+          description: Копейки
+        priceMax:
+          type: integer
+          format: int64
+          description: Копейки
+
+    Showcase:
+      type: object
+      required: [hits, new]
+      properties:
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Good'
+        new:
+          type: array
+          items:
+            $ref: '#/components/schemas/Good'
+
+    CreateOrderItem:
+      type: object
+      additionalProperties: false
+      required: [goodId, quantity]
+      properties:
+        goodId:
+          type: integer
+          format: int64
+          minimum: 1
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 99
+
+    CreateOrder:
+      type: object
+      additionalProperties: false
+      required: [items, phone, delivery, payment, packaging]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/CreateOrderItem'
+        phone:
+          type: string
+          description:
+            10–15 цифр; допускаются ведущий «+», пробелы, скобки и дефисы
+          minLength: 10
+          maxLength: 32
+          pattern: '^\+?[0-9() \-]+$'
+          examples: ['+7 (999) 123-45-67']
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          default: ''
+        delivery:
+          type: string
+          enum: [pickup, delivery]
+        address:
+          type: string
+          maxLength: 500
+          description: Обязателен при delivery, игнорируется при pickup
+          default: ''
+        payment:
+          type: string
+          enum: [card, cash]
+        packaging:
+          type: boolean
+
+    OrderItem:
+      type: object
+      required: [goodId, name, imageUrl, price, quantity, lineTotal]
+      properties:
+        goodId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        imageUrl:
+          type: string
+        price:
+          type: integer
+          format: int64
+          description: Цена за единицу на момент заказа, копейки
+        quantity:
+          type: integer
+        lineTotal:
+          type: integer
+          format: int64
+          description: Стоимость позиции, копейки
+
+    Order:
+      type: object
+      required:
+        - number
+        - createdAt
+        - phone
+        - delivery
+        - payment
+        - packaging
+        - total
+        - itemCount
+        - items
+      properties:
+        number:
+          type: integer
+          format: int64
+          description: 'Номер заказа: 100000 + внутренний id'
+        createdAt:
+          type: string
+          format: date-time
+        phone:
+          type: string
+        email:
+          type: string
+        delivery:
+          type: string
+          enum: [pickup, delivery]
+        address:
+          type: string
+        payment:
+          type: string
+          enum: [card, cash]
+        packaging:
+          type: boolean
+        total:
+          type: integer
+          format: int64
+          description: Итоговая сумма в копейках
+        itemCount:
+          type: integer
+          description: Сумма количеств всех позиций
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              examples: [validation_failed]
+            message:
+              type: string
+            fields:
+              type: object
+              additionalProperties:
+                type: string
+            requestId:
+              type: string

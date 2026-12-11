@@ -1,0 +1,193 @@
+name: gadgethub
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+x-security: &default-security
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  db:
+    image: postgres:17.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gadgethub
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      DB_MIGRATOR_PASSWORD:
+        ${DB_MIGRATOR_PASSWORD:?Set DB_MIGRATOR_PASSWORD in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: '--data-checksums --auth-host=scram-sha-256'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init-roles.sh:/docker-entrypoint-initdb.d/001-init-roles.sh:ro
+    <<: *default-security
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /var/run/postgresql:rw,noexec,nosuid,size=16m
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    mem_limit: 512m
+    cpus: '1.0'
+    pids_limit: 200
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d gadgethub']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+    stop_grace_period: 30s
+    logging: *default-logging
+    networks:
+      - database
+
+  bootstrap:
+    image: gadgethub-backend:local
+    build:
+      context: .
+      dockerfile: deploy/docker/backend.Dockerfile
+    user: '65532:65532'
+    entrypoint: ['/app/manage']
+    command: ['bootstrap']
+    restart: 'no'
+    environment:
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_NAME: gadgethub
+      DB_USER: gadgethub_app
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_MIGRATOR_USER: gadgethub_migrator
+      DB_MIGRATOR_PASSWORD:
+        ${DB_MIGRATOR_PASSWORD:?Set DB_MIGRATOR_PASSWORD in .env}
+      DB_SSLMODE: disable
+      SEED_USERNAME: ${SEED_USERNAME:-demo}
+      SEED_PASSWORD: ${SEED_PASSWORD:?Set SEED_PASSWORD in .env}
+      MIGRATIONS_DIR: /app/migrations
+      SEED_FILE: /app/seed/goods.json
+    depends_on:
+      db:
+        condition: service_healthy
+    <<: *default-security
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    mem_limit: 256m
+    cpus: '0.5'
+    pids_limit: 64
+    logging: *default-logging
+    networks:
+      - database
+
+  backend:
+    # Built by bootstrap; both services use the same image.
+    image: gadgethub-backend:local
+    restart: unless-stopped
+    user: '65532:65532'
+    environment:
+      HTTP_ADDR: ':8080'
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_NAME: gadgethub
+      DB_USER: gadgethub_app
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_SSLMODE: disable
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_TTL: ${SESSION_TTL:-12h}
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-8}
+      TRUSTED_PROXIES: 172.30.0.0/24
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    expose:
+      - '8080'
+    depends_on:
+      db:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+    <<: *default-security
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    mem_limit: 256m
+    cpus: '1.0'
+    pids_limit: 128
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '-q',
+          '-O',
+          '/dev/null',
+          'http://127.0.0.1:8080/health/ready',
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+    stop_grace_period: 20s
+    logging: *default-logging
+    networks:
+      - proxy
+      - database
+
+  frontend:
+    image: gadgethub-frontend:local
+    build:
+      context: .
+      dockerfile: deploy/docker/frontend.Dockerfile
+    restart: unless-stopped
+    ports:
+      - '${APP_PORT:-8080}:8080'
+    depends_on:
+      backend:
+        condition: service_healthy
+    <<: *default-security
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    mem_limit: 128m
+    cpus: '0.5'
+    pids_limit: 128
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'wget',
+          '-q',
+          '-O',
+          '/dev/null',
+          'http://127.0.0.1:8080/healthz',
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+    stop_grace_period: 15s
+    logging: *default-logging
+    networks:
+      - proxy
+
+volumes:
+  pgdata:
+    name: gadgethub-pgdata
+
+networks:
+  proxy:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  database:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.0.0/24
