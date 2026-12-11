@@ -87,7 +87,9 @@ export function groupCarsByOwnerCount(cars) {
 }
 
 export function findCarsByOwner(cars, owner) {
-  return cars.filter((car) => car.hasOwner(owner));
+  const filteredCars = cars.filter((car) => car.hasOwner(owner));
+  const models = filteredCars.map((car) => car.model);
+  return [...new Set(models)];
 }
 
 export function findModelsByMake(cars, make) {
