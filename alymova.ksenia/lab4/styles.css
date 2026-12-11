@@ -6,7 +6,7 @@
   --danger-hover: #dc2626;
   --muted-hover: #4b5563;
   --bg-color: #f3f4f6;
-  --card-bg: #ffffff;
+  --card-bg: #fff;
   --card-header: #dfe2e4;
   --text-main: #1f2937;
   --text-muted: #6b7280;
@@ -39,6 +39,21 @@ input:focus {
   border-color: var(--primary-color);
 }
 
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: white;
+  white-space: nowrap;
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
 .cars-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -65,17 +80,15 @@ input:focus {
 
 .add-car-form {
   display: flex;
-  flex-direction: row;
+  flex-flow: row wrap;
   gap: 12px;
   align-items: center;
   justify-content: flex-start;
-  flex-wrap: wrap;
   width: 100%;
 }
 
 .add-car-form input {
   flex: 1;
-  flex-grow: 1;
   min-width: 500px;
   width: 45%;
 }
@@ -167,24 +180,10 @@ input:focus {
   padding-bottom: 0;
 }
 
-.btn {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  color: white;
-  white-space: nowrap;
-}
-
-.btn:active {
-  opacity: 0.8;
-}
-
 .btn-primary {
   background-color: var(--primary-color);
 }
+
 .btn-primary:hover {
   background-color: var(--primary-hover);
 }
@@ -192,6 +191,7 @@ input:focus {
 .btn-secondary {
   background-color: var(--text-muted);
 }
+
 .btn-secondary:hover {
   background-color: var(--muted-hover);
 }
@@ -199,6 +199,7 @@ input:focus {
 .btn-danger {
   background-color: var(--danger-color);
 }
+
 .btn-danger:hover {
   background-color: var(--danger-hover);
 }
