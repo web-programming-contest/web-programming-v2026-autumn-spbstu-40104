@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Приложение для управления каналами и их подписчиками">
+    <title>Управление каналами</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <div class="header-content">
+                <p class="eyebrow">Учебный проект · JavaScript</p>
+                <h1>Управление каналами</h1>
+                <p class="header-description">
+                    Создавайте каналы, управляйте подписчиками и анализируйте статистику.
+                </p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="overview" aria-label="Общая статистика">
+                <article class="overview-card">
+                    <span class="overview-label">Всего каналов</span>
+                    <strong class="overview-value" id="channel-count">0</strong>
+                </article>
+
+                <article class="overview-card">
+                    <span class="overview-label">Уникальных подписчиков</span>
+                    <strong class="overview-value" id="subscriber-count">0</strong>
+                </article>
+
+                <article class="overview-card">
+                    <span class="overview-label">Всего подписок</span>
+                    <strong class="overview-value" id="subscription-count">0</strong>
+                </article>
+            </section>
+
+            <div class="content-layout">
+                <section class="channels-section panel" aria-labelledby="channels-heading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Список</p>
+                            <h2 id="channels-heading">Каналы</h2>
+                        </div>
+                        <span class="count-badge" id="channels-badge">0 каналов</span>
+                    </div>
+
+                    <!-- На следующих этапах карточки каналов будут добавляться сюда из JavaScript. -->
+                    <div class="channels-grid" id="channels-container">
+                        <div class="empty-state" id="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">▤</div>
+                            <h3>Пока нет каналов</h3>
+                            <p>Создайте первый канал с помощью формы справа.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="sidebar" aria-label="Управление каналами и подписчиками">
+                    <section class="panel form-panel" aria-labelledby="create-channel-heading">
+                        <div class="section-heading compact-heading">
+                            <div>
+                                <p class="section-kicker">Новый объект</p>
+                                <h2 id="create-channel-heading">Создать канал</h2>
+                            </div>
+                            <span class="heading-icon" aria-hidden="true">＋</span>
+                        </div>
+
+                        <form id="create-channel-form">
+                            <label for="channel-name">Название канала</label>
+                            <input
+                                type="text"
+                                id="channel-name"
+                                name="channelName"
+                                placeholder="Например, Новости"
+                                maxlength="60"
+                                autocomplete="off"
+                            >
+                            <button class="button button-primary" id="add-channel-button" type="button">
+                                Добавить канал
+                            </button>
+                        </form>
+                    </section>
+
+                    <section class="panel form-panel" aria-labelledby="subscriber-heading">
+                        <div class="section-heading compact-heading">
+                            <div>
+                                <p class="section-kicker">Управление</p>
+                                <h2 id="subscriber-heading">Подписчики</h2>
+                            </div>
+                            <span class="heading-icon" aria-hidden="true">♧</span>
+                        </div>
+
+                        <form id="subscriber-form">
+                            <label for="subscriber-channel">Канал</label>
+                            <select id="subscriber-channel" name="channelId" disabled>
+                                <option value="">Сначала создайте канал</option>
+                            </select>
+
+                            <label for="subscriber-name">Имя подписчика</label>
+                            <input
+                                type="text"
+                                id="subscriber-name"
+                                name="subscriberName"
+                                placeholder="Например, Иван"
+                                maxlength="60"
+                                autocomplete="off"
+                            >
+
+                            <div class="button-stack">
+                                <button class="button button-primary" id="add-subscriber-button" type="button">
+                                    Добавить подписчика
+                                </button>
+                                <button class="button button-secondary" id="remove-subscriber-button" type="button">
+                                    Удалить подписчика
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+                </aside>
+            </div>
+
+            <section class="panel analytics-section" aria-labelledby="analytics-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">Анализ данных</p>
+                        <h2 id="analytics-heading">Статистика</h2>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <article class="analytics-card">
+                        <h3>Каналы по числу подписчиков</h3>
+                        <div class="analytics-result" id="grouped-channels-result">
+                            STUB
+                        </div>
+                    </article>
+
+                    <article class="analytics-card">
+                        <h3>Уникальные подписчики</h3>
+                        <div class="analytics-result" id="unique-subscribers-result">
+                            STUB
+                        </div>
+                    </article>
+
+                    <article class="analytics-card">
+                        <h3>Каналы выбранного подписчика</h3>
+                        <div class="analytics-result" id="subscriber-channels-result">
+                            STUB
+                        </div>
+                    </article>
+
+                    <article class="analytics-card">
+                        <h3>Подписчики по каналам</h3>
+                        <div class="analytics-result" id="subscribers-by-channel-result">
+                            STUB
+                        </div>
+                    </article>
+
+                    <article class="analytics-card">
+                        <h3>Самые популярные каналы</h3>
+                        <div class="analytics-result" id="most-popular-channels-result">
+                            STUB
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Управление каналами</p>
+        </footer>
+    </div>
+</body>
+</html>
