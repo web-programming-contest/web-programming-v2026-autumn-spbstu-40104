@@ -1,4 +1,3 @@
-// Класс для представления одного канала.
 class Channel {
     constructor(id, name, subscribers = []) {
         if (!Number.isFinite(id)) {
@@ -17,8 +16,6 @@ class Channel {
         this.name = name.trim();
         this.subscribers = [];
 
-        // Добавляем начальных подписчиков через метод класса,
-        // чтобы не допустить пустых имён и повторений.
         for (const subscriber of subscribers) {
             if (typeof subscriber !== "string" || subscriber.trim() === "") {
                 throw new TypeError("Имя подписчика должно быть непустой строкой.");
@@ -28,7 +25,6 @@ class Channel {
         }
     }
 
-    // Добавляет подписчика, если его ещё нет в канале.
     addSubscriber(name) {
         if (typeof name !== "string" || name.trim() === "") {
             return false;
@@ -44,7 +40,6 @@ class Channel {
         return true;
     }
 
-    // Удаляет подписчика. Если подписчик не найден, ничего не меняет.
     removeSubscriber(name) {
         if (typeof name !== "string" || name.trim() === "") {
             return false;
@@ -61,15 +56,12 @@ class Channel {
         return true;
     }
 
-    // Возвращает текущее количество подписчиков.
+
     get subscriberCount() {
         return this.subscribers.length;
     }
 }
 
-// Группирует каналы по количеству подписчиков.
-// Результат: объект, где ключ — количество подписчиков,
-// а значение — массив каналов с таким количеством подписчиков.
 function groupChannelsBySubscribers(channels) {
     const groups = {};
 
@@ -86,8 +78,6 @@ function groupChannelsBySubscribers(channels) {
     return groups;
 }
 
-// Возвращает массив уникальных имён подписчиков.
-// Set автоматически не допускает повторения значений.
 function getUniqueSubscribers(channels) {
     const subscribers = new Set();
 
@@ -100,7 +90,6 @@ function getUniqueSubscribers(channels) {
     return Array.from(subscribers);
 }
 
-// Возвращает все каналы, на которые подписан пользователь с указанным именем.
 function getChannelsBySubscriber(channels, subscriberName) {
     if (typeof subscriberName !== "string" || subscriberName.trim() === "") {
         return [];
@@ -111,12 +100,7 @@ function getChannelsBySubscriber(channels, subscriberName) {
     return channels.filter(channel => channel.subscribers.includes(name));
 }
 
-// Группирует каналы по подписчикам.
-// Результат: объект, где ключ — имя подписчика,
-// а значение — массив каналов, на которые он подписан.
 function groupSubscribersByChannels(channels) {
-    // Создаём объект без прототипа, чтобы имена вроде "constructor"
-    // или "__proto__" могли безопасно использоваться как ключи.
     const groups = Object.create(null);
 
     for (const channel of channels) {
@@ -132,9 +116,6 @@ function groupSubscribersByChannels(channels) {
     return groups;
 }
 
-// Возвращает все каналы с максимальным количеством подписчиков.
-// Если каналов нет, возвращается пустой массив.
-// Если максимум разделяют несколько каналов, вернутся все они.
 function getMostPopularChannels(channels) {
     if (channels.length === 0) {
         return [];
