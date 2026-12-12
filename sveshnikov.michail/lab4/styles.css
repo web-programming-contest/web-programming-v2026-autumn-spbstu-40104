@@ -1,7 +1,158 @@
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  padding: 32px;
+  font-family: Arial, sans-serif;
+  background-color: #17191f;
+  color: #f1f1f1;
+}
+
+header,
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 24px;
+}
+
+section {
+  min-width: 0;
+  padding: 24px;
+  background-color: #222630;
+  border: 1px solid #363c49;
+  border-radius: 12px;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 21px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  color: #c5c9d2;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #454b57;
+  border-radius: 7px;
+  background-color: #17191f;
+  color: #f1f1f1;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #7297ff;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  background-color: #5278e8;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+form button {
+  margin-top: 8px;
+}
+
+button:hover {
+  background-color: #3e63cf;
+}
+
+[data-testid="entity-list"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+[data-testid="entity-card"] {
+  padding: 18px;
+  border: 1px solid #3b424f;
+  border-radius: 10px;
+  background-color: #2b303b;
+}
+
+[data-testid="entity-card"] h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+[data-testid="entity-card"] p {
+  margin: 8px 0;
+  color: #c5c9d2;
+  font-size: 14px;
+}
+
+[data-testid="entity-card"] input {
+  margin-top: 12px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-actions button {
+  flex: 1;
+  min-width: 100px;
+}
+
+.delete-button {
+  background-color: #a03535;
+}
+
+.delete-button:hover {
+  background-color: #842b2b;
+}
+
+@media (width <= 700px) {
+  body {
+    padding: 16px;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  section {
+    padding: 16px;
+  }
+
+  [data-testid="entity-list"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
