@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог игр</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Каталог игр</h1>
+    </header>
+
+    <main>
+      <section>
+        <h2>Добавить игру</h2>
+
+        <form data-testid="entity-form" id="game-form">
+          <label for="title">Название игры</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Например, The Witcher 3"
+            required
+          />
+
+          <label for="releaseYear">Год выпуска</label>
+          <input
+            type="number"
+            id="releaseYear"
+            name="releaseYear"
+            min="1"
+            step="1"
+            placeholder="Например, 2015"
+            required
+          />
+
+          <button type="submit">Добавить игру</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Список игр</h2>
+
+        <div data-testid="entity-list" id="game-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
