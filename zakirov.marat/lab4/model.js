@@ -1,4 +1,4 @@
-class Channel {
+export class Channel {
     constructor(id, name, subscribers = []) {
         if (!Number.isFinite(id)) {
             throw new TypeError("Идентификатор канала должен быть числом.");
@@ -45,8 +45,7 @@ class Channel {
             return false;
         }
 
-        const subscriberName = name.trim();
-        const subscriberIndex = this.subscribers.indexOf(subscriberName);
+        const subscriberIndex = this.subscribers.indexOf(name.trim());
 
         if (subscriberIndex === -1) {
             return false;
@@ -56,14 +55,14 @@ class Channel {
         return true;
     }
 
-
+    // Возвращает количество подписчиков.
     get subscriberCount() {
         return this.subscribers.length;
     }
 }
 
-function groupChannelsBySubscribers(channels) {
-    const groups = {};
+export function groupChannelsBySubscribers(channels) {
+    const groups = Object.create(null);
 
     for (const channel of channels) {
         const count = channel.subscriberCount;
@@ -78,7 +77,7 @@ function groupChannelsBySubscribers(channels) {
     return groups;
 }
 
-function getUniqueSubscribers(channels) {
+export function getUniqueSubscribers(channels) {
     const subscribers = new Set();
 
     for (const channel of channels) {
@@ -90,17 +89,19 @@ function getUniqueSubscribers(channels) {
     return Array.from(subscribers);
 }
 
-function getChannelsBySubscriber(channels, subscriberName) {
+export function getChannelsBySubscriber(channels, subscriberName) {
     if (typeof subscriberName !== "string" || subscriberName.trim() === "") {
         return [];
     }
 
     const name = subscriberName.trim();
 
-    return channels.filter(channel => channel.subscribers.includes(name));
+    return channels.filter(channel =>
+        channel.subscribers.includes(name)
+    );
 }
 
-function groupSubscribersByChannels(channels) {
+export function groupSubscribersByChannels(channels) {
     const groups = Object.create(null);
 
     for (const channel of channels) {
@@ -116,7 +117,7 @@ function groupSubscribersByChannels(channels) {
     return groups;
 }
 
-function getMostPopularChannels(channels) {
+export function getMostPopularChannels(channels) {
     if (channels.length === 0) {
         return [];
     }
@@ -129,5 +130,7 @@ function getMostPopularChannels(channels) {
         }
     }
 
-    return channels.filter(channel => channel.subscriberCount === maxCount);
+    return channels.filter(channel =>
+        channel.subscriberCount === maxCount
+    );
 }
