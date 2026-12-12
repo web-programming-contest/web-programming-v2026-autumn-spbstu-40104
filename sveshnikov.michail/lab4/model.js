@@ -19,43 +19,43 @@ export class Game {
 }
 
 export function groupGamesByReleaseYear(games) {
-    return games.reduce((groups, game) => {
-        const year = game.releaseYear;
+  return games.reduce((groups, game) => {
+    const year = game.releaseYear;
 
-        if (!groups[year]) {
-            groups[year] = [];
-        }
+    if (!groups[year]) {
+      groups[year] = [];
+    }
 
-        groups[year].push(game);
+    groups[year].push(game);
 
-        return groups;
-    }, {});
+    return groups;
+  }, {});
 }
 
 export function getUniquePlatforms(games) {
-    const platforms = games.flatMap(game => game.platforms);
+  const platforms = games.flatMap((game) => game.platforms);
 
-    return [...new Set(platforms)];
+  return [...new Set(platforms)];
 }
 
 export function findGamesByPlatform(games, platform) {
-    return games.filter(game => game.platforms.includes(platform));
+  return games.filter((game) => game.platforms.includes(platform));
 }
 
 export function groupGamesByPlatformCount(games) {
-    return games.reduce((groups, game) => {
-        const count = game.platformCount;
+  return games.reduce((groups, game) => {
+    const count = game.platformCount;
 
-        if (!groups.has(count)) {
-            groups.set(count, []);
-        }
+    if (!groups.has(count)) {
+      groups.set(count, []);
+    }
 
-        groups.get(count).push(game);
+    groups.get(count).push(game);
 
-        return groups;
-    }, new Map());
+    return groups;
+  }, new Map());
 }
 
 export function findGamesReleasedAfter(games, year) {
-    return games.filter(game => game.releaseYear > year);
+  return games.filter((game) => game.releaseYear > year);
 }

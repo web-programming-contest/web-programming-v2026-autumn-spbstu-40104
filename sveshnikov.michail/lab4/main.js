@@ -1,4 +1,3 @@
-
 import {Game} from './model.js';
 
 const gameForm = document.querySelector('[data-testid="entity-form"]');
