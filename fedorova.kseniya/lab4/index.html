@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Лабораторная работа 4. Автомобили</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Автомобили и владельцы</h1>
+
+      <section class="panel">
+        <h2>Добавить автомобиль</h2>
+        <form class="car-form" data-testid="entity-form">
+          <label class="field">
+            Марка
+            <input type="text" name="make" required />
+          </label>
+          <label class="field">
+            Модель
+            <input type="text" name="model" required />
+          </label>
+          <button type="submit" class="button">Добавить автомобиль</button>
+        </form>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Список автомобилей</h2>
+        <div class="car-list" data-testid="entity-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Аналитика</h2>
+        <div class="query-row">
+          <label class="field">
+            Имя владельца
+            <input type="text" id="owner-query" />
+          </label>
+          <label class="field">
+            Марка
+            <input type="text" id="make-query" />
+          </label>
+        </div>
+        <div id="analytics" class="analytics"></div>
+      </section>
+    </main>
+  </body>
+</html>
