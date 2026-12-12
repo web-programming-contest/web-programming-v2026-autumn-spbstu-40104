@@ -45,7 +45,7 @@ function BookList() {
     <section className="book-section">
       <h2>Наши книги</h2>
 
-      <div className="book-list">
+      <div className="book-list" data-testid="book-list">
         {books.map((book) => (
           <BookCard key={book.id} book={book} />
         ))}
