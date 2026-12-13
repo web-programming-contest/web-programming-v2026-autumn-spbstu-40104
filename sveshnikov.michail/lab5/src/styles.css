@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 32px;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.app.light {
+  background-color: #f5f2eb;
+  color: #292820;
+}
+
+.app.dark {
+  background-color: #17191f;
+  color: #f1f1f1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+
+.logo {
+  margin: 0;
+  font-size: 32px;
+}
+
+.theme-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #d8a84e;
+  color: #292820;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    transform 0.2s;
+}
+
+.theme-button:hover {
+  background-color: #c49337;
+  transform: translateY(-2px);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.book-section h2 {
+  margin: 0 0 24px;
+  font-size: 26px;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.book-card {
+  overflow: hidden;
+  border: 1px solid;
+  border-radius: 12px;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    transform 0.2s;
+}
+
+.light .book-card {
+  background-color: #fff;
+  border-color: #e5dfd3;
+}
+
+.dark .book-card {
+  background-color: #252933;
+  border-color: #3a404d;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+}
+
+.book-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 190px;
+  background: linear-gradient(135deg, #d8a84e, #93652c);
+  color: #fff;
+}
+
+.book-card:nth-child(2) .book-cover {
+  background: linear-gradient(135deg, #4d718c, #253d56);
+}
+
+.book-card:nth-child(3) .book-cover {
+  background: linear-gradient(135deg, #777, #303030);
+}
+
+.book-card:nth-child(4) .book-cover {
+  background: linear-gradient(135deg, #9c6475, #583442);
+}
+
+.book-card:nth-child(5) .book-cover {
+  background: linear-gradient(135deg, #66836a, #344d3a);
+}
+
+.book-card:nth-child(6) .book-cover {
+  background: linear-gradient(135deg, #7197bd, #3c5578);
+}
+
+.book-cover span {
+  font-family: Georgia, serif;
+  font-size: 76px;
+  font-weight: bold;
+}
+
+.book-info {
+  padding: 18px;
+}
+
+.book-info h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.book-author {
+  min-height: 34px;
+  margin: 0 0 16px;
+  color: #888;
+  font-size: 14px;
+}
+
+.book-price {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+@media (width <= 600px) {
+  .app {
+    padding: 20px 16px;
+  }
+
+  .header {
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .theme-button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .book-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .book-cover {
+    height: 140px;
+  }
+
+  .book-info {
+    padding: 12px;
+  }
+
+  .book-info h3 {
+    font-size: 16px;
+  }
+}
+
+@media (width <= 380px) {
+  .book-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
