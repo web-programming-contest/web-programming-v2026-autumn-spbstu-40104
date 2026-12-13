@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторная работа 4</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Лабораторная работа 4</h1>
+
+      <section class="forms">
+        <form data-testid="entity-form" class="form" id="user-form">
+          <h2>Добавить пользователя</h2>
+
+          <label>
+            ID:
+            <input type="number" name="id" required />
+          </label>
+
+          <label>
+            Имя:
+            <input type="text" name="name" required />
+          </label>
+
+          <button type="submit">Добавить пользователя</button>
+        </form>
+
+        <form id="friend-form" class="form">
+          <h2>Добавить или удалить друга</h2>
+
+          <label>
+            ID пользователя:
+            <input type="number" name="ownerId" required />
+          </label>
+
+          <label>
+            ID друга:
+            <input type="number" name="friendId" required />
+          </label>
+
+          <button type="submit" class="add-friend">Добавить друга</button>
+
+          <button type="button" class="remove-friend">Удалить друга</button>
+        </form>
+      </section>
+
+      <section
+        data-testid="entity-list"
+        class="user-list"
+        aria-label="Список элементов"
+      ></section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
